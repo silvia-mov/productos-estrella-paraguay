@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Si usás estos datos, citalos así."
+type: dataset
+title: "Productos estrella del Paraguay: azúcar orgánica, de la caña al mercado de Estados Unidos"
+authors:
+  - family-names: "Ortiz Valenzano"
+    given-names: "Silvia Mercedes"
+    orcid: "https://orcid.org/0009-0003-2557-7826"
+license: CC-BY-4.0
+repository-code: "https://github.com/silvia-mov/productos-estrella-paraguay"
+url: "https://silvia-mov.github.io/productos-estrella-paraguay/"
+keywords: [Paraguay, azúcar orgánica, cuotas arancelarias, Estados Unidos, comercio exterior, datos abiertos]

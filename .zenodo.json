@@ -1,0 +1,14 @@
+{
+  "title": "Productos estrella del Paraguay: azúcar orgánica, de la caña al mercado de Estados Unidos",
+  "upload_type": "dataset",
+  "description": "<p>Datos, gráficos y esquemas sobre el azúcar orgánico paraguayo: caña por distrito (Censo Agropecuario 2022), producción, exportaciones 2011–2026, vías de entrada a Estados Unidos (cuota propia, cuota de azúcar especial y fuera de cuota), reparto de la cuota, aranceles 2025–2026, margen de preferencia relativo y el tratamiento del azúcar en el MERCOSUR. Cuadros en CSV y Excel y código para rehacer los gráficos. Página: https://silvia-mov.github.io/productos-estrella-paraguay/</p><p>Proyecto independiente elaborado con datos públicos; no representa la posición de ninguna institución.</p>",
+  "creators": [
+    {"name": "Ortiz Valenzano, Silvia Mercedes", "orcid": "0009-0003-2557-7826"}
+  ],
+  "license": "cc-by-4.0",
+  "language": "spa",
+  "keywords": ["Paraguay", "azúcar orgánica", "cuotas arancelarias", "Estados Unidos", "MERCOSUR", "comercio exterior", "datos abiertos"],
+  "related_identifiers": [
+    {"identifier": "https://silvia-mov.github.io/productos-estrella-paraguay/", "relation": "isDocumentedBy", "resource_type": "other"}
+  ]
+}

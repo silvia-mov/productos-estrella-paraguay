@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Productos estrella del Paraguay: azúcar orgánica | silvia-mov</title>
+<meta name="description" content="El azúcar orgánico paraguayo, de la caña al mercado de Estados Unidos: producción, exportaciones, cuota, aranceles 2025–2026 y el azúcar en el MERCOSUR. Gráficos interactivos, esquemas y datos para descargar.">
+<link rel="canonical" href="https://silvia-mov.github.io/productos-estrella-paraguay/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PY">
+<meta property="og:title" content="Productos estrella del Paraguay: azúcar orgánica">
+<meta property="og:description" content="De la caña al mercado de Estados Unidos: cuota, aranceles y cambios 2025–2026, con datos públicos.">
+<meta property="og:url" content="https://silvia-mov.github.io/productos-estrella-paraguay/">
+<style>
+:root {
+  --bg: #fcf9f9; --panel: #ffffff; --text: #3a3536; --text2: #615a5b; --line: #e8dfe0;
+  --accent: #a4546b; --link: #a4546b; --tag: #efe7e8; --tagtext: #284b63; --btn: #284b63; --btntext: #ffffff; --hero1: #f6f1f1; --hero2: #efe7e8; --dash: #d8a7b1;
+  --verde: #3c6e71; --verde2: #dce6e7; --rosa: #d8a7b1; --rosa2: #f2dde1; --azul: #284b63; --gris: #8c8486; --menta: #8fb8ba;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1a1b; --panel: #282425; --text: #f6f1f1; --text2: #bdb4b5; --line: #3d3738;
+    --accent: #e0a3b0; --link: #e0a3b0; --tag: #3d3738; --tagtext: #f6f1f1; --btn: #5e9497; --btntext: #1d1a1b; --hero1: #252122; --hero2: #2d2829; --dash: #e0a3b0;
+    --verde: #5e9497; --verde2: #2c3a3b; --rosa: #e0a3b0; --rosa2: #4a3439; --azul: #9bb4c9; --gris: #a49c9e; --menta: #7aa5a8;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1a1b; --panel: #282425; --text: #f6f1f1; --text2: #bdb4b5; --line: #3d3738;
+  --accent: #e0a3b0; --link: #e0a3b0; --tag: #3d3738; --tagtext: #f6f1f1; --btn: #5e9497; --btntext: #1d1a1b; --hero1: #252122; --hero2: #2d2829; --dash: #e0a3b0;
+  --verde: #5e9497; --verde2: #2c3a3b; --rosa: #e0a3b0; --rosa2: #4a3439; --azul: #9bb4c9; --gris: #a49c9e; --menta: #7aa5a8;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+header { padding: 56px 0 36px; background: linear-gradient(120deg, var(--hero1), var(--hero2)); }
+.eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; margin: 0 0 14px; }
+h1, h2, h3 { font-weight: 600; }
+.lead { font-size: 19px; color: var(--text2); max-width: 700px; margin: 0; }
+h2 { font-size: 26px; line-height: 1.25; margin: 52px 0 14px; scroll-margin-top: 16px; }
+h3 { font-size: 19px; margin: 30px 0 10px; }
+p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+a { color: var(--link); }
+small { font-size: max(12px, .75em); }
+.aviso-top { background: var(--panel); border-bottom: 1px solid var(--line); color: var(--text2); font-size: 13.5px; text-align: center; padding: 7px 16px; }
+/* Productos */
+.productos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.productos li { border-radius: 12px; padding: 14px 16px; font-size: 15px; color: var(--text2); }
+.productos li.activo { background: var(--panel); border: 2px solid var(--verde); color: var(--text); }
+.productos li.pronto { border: 1.5px dashed var(--dash); }
+.productos b { display: block; color: var(--text); font-size: 16.5px; }
+.indice { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.indice a { color: var(--text2); text-decoration: none; } .indice a:hover { color: var(--text); text-decoration: underline; }
+/* Cifras clave */
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 8px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.kpi .v { font-size: 30px; font-weight: 600; color: var(--verde); line-height: 1.1; }
+.kpi.alerta .v { color: var(--accent); }
+.kpi .t { font-size: 14px; color: var(--text2); margin-top: 6px; line-height: 1.4; }
+.puntos { padding-left: 20px; } .puntos li { margin: 0 0 8px; }
+/* Tarjetas de gráficos */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 10px; margin: 18px 0; }
+.card .mirar { font-size: 15px; color: var(--text2); margin: 8px 0 6px; text-align: left; }
+.card .mirar b { color: var(--text); }
+.dw-embed { display: block; }
+.dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 18px; }
+/* Recuadros */
+.recuadro { border-left: 4px solid var(--verde); background: var(--verde2); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 20px 0; }
+.recuadro.rosa { border-color: var(--rosa); background: var(--rosa2); }
+.recuadro h3 { margin: 0 0 6px; font-size: 17px; }
+.recuadro p:last-child { margin-bottom: 0; }
+/* Tablas */
+.tw { overflow-x: auto; margin: 14px 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; font-weight: 600; padding: 14px 14px 4px; font-size: 16px; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { font-size: 13.5px; color: var(--text2); font-weight: 600; background: var(--hero1); }
+tbody tr:last-child td { border-bottom: 0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.py td { background: var(--verde2); font-weight: 600; }
+tr.sub td:first-child { padding-left: 30px; color: var(--text2); }
+.barra { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.barra span { display: block; height: 12px; border-radius: 3px; background: var(--verde); }
+.barra.rosa span { background: var(--rosa); }
+.fuente { font-size: 13.5px; color: var(--text2); margin: 4px 0 18px; text-align: left; }
+.etq { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+.etq.no { background: var(--verde2); color: var(--verde); }
+.etq.si { background: var(--rosa2); color: var(--accent); }
+/* Esquemas */
+.esquema { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 18px 0; }
+.esquema > h3 { margin: 0 0 4px; }
+.esquema > .sub { color: var(--text2); font-size: 14.5px; margin: 0 0 14px; text-align: left; }
+.cadena { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; }
+.nodo { flex: 1 1 150px; background: var(--hero1); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14.5px; line-height: 1.4; }
+.nodo b { display: block; font-size: 15.5px; margin-bottom: 2px; }
+.nodo .c { color: var(--verde); font-weight: 600; }
+.nodo.org { border: 2px solid var(--verde); }
+.flecha { flex: 0 0 26px; display: flex; align-items: center; justify-content: center; color: var(--gris); font-size: 20px; }
+.ramas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.rama { border: 1.5px dashed var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; color: var(--text2); line-height: 1.4; }
+.rama b { color: var(--text); display: block; }
+@media (max-width: 700px) { .cadena { flex-direction: column; } .flecha { flex-basis: 24px; transform: rotate(90deg); } }
+.vias { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.via { border-radius: 12px; padding: 14px; border: 1px solid var(--line); background: var(--hero1); font-size: 14.5px; line-height: 1.45; }
+.via h4 { margin: 0 0 6px; font-size: 16px; }
+.via .precio { font-size: 26px; font-weight: 600; margin: 6px 0 2px; }
+.via .medidor { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 8px 0; }
+.via .medidor span { display: block; height: 100%; background: var(--verde); }
+.via.cara .precio { color: var(--accent); } .via.cara .medidor span { background: var(--rosa); }
+.via.barata .precio { color: var(--verde); }
+.embudo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.escalon { width: 100%; max-width: 620px; border-radius: 10px; padding: 10px 14px; text-align: center; font-size: 15px; line-height: 1.4; }
+.escalon b { font-size: 18px; }
+.escalon.e1 { background: var(--azul); color: #fff; } .escalon.e2 { background: var(--verde); color: #fff; max-width: 520px; }
+.escalon.e3 { background: var(--verde2); max-width: 440px; }
+:root[data-theme="dark"] .escalon.e1, :root[data-theme="dark"] .escalon.e2 { color: #1d1a1b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .escalon.e1, :root:not([data-theme="light"]) .escalon.e2 { color: #1d1a1b; } }
+.baja { color: var(--text2); font-size: 14px; }
+.ingenios { width: 100%; max-width: 620px; margin-top: 6px; }
+.ing { display: grid; grid-template-columns: 190px 1fr 64px; gap: 8px; align-items: center; font-size: 14.5px; margin: 5px 0; }
+.ing .b { height: 14px; border-radius: 3px; background: var(--menta); }
+.ing .n { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .ing { grid-template-columns: 1fr 52px; } .ing .b { grid-column: 1 / -1; order: 3; } }
+.ciclo { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: paso; margin-top: 8px; }
+.paso { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 12px 46px; font-size: 14.5px; line-height: 1.4; background: var(--hero1); }
+.paso::before { counter-increment: paso; content: counter(paso); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: var(--bg); font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.paso.malo::before { background: var(--accent); }
+.linea { list-style: none; margin: 8px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--line); }
+.linea li { position: relative; margin: 0 0 14px; font-size: 15px; line-height: 1.45; }
+.linea li::before { content: ""; position: absolute; left: -31px; top: 5px; width: 15px; height: 15px; border-radius: 50%; background: var(--panel); border: 3px solid var(--verde); }
+.linea li.rojo::before { border-color: var(--accent); }
+.linea li.gris::before { border-color: var(--gris); border-style: dashed; }
+.linea .f { display: block; font-weight: 600; font-size: 14px; color: var(--text2); }
+.calendario { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 150px; margin: 8px 0 0; }
+.calendario div { background: var(--verde); border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+.meses, .franja { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; font-size: 12.5px; color: var(--text2); text-align: center; }
+.meses { border-top: 1px solid var(--line); padding-top: 4px; }
+.franja { margin-top: 8px; }
+.franja span { border-radius: 6px; padding: 4px 2px; font-size: 12.5px; }
+.franja .z { grid-column: 5 / 13; background: var(--verde2); color: var(--text); }
+.franja .fy1 { grid-column: 1 / 10; background: var(--rosa2); color: var(--text); }
+.franja .fy2 { grid-column: 10 / 13; background: var(--rosa2); color: var(--text); border-left: 3px solid var(--accent); }
+.glosario { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.glosario div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel); font-size: 14.5px; line-height: 1.45; }
+.glosario b { display: block; color: var(--verde); }
+.descargas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+.descargas li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel); font-size: 14.5px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.descargas a { font-weight: 600; text-decoration: none; font-size: 13.5px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+.biblio { font-size: 14.5px; padding-left: 0; list-style: none; } .biblio li { margin: 0 0 8px; padding-left: 24px; text-indent: -24px; overflow-wrap: anywhere; }
+.aviso { font-size: 14.5px; color: var(--text2); border-top: 1px solid var(--line); margin-top: 36px; padding-top: 14px; }
+footer { margin-top: 56px; padding: 28px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text2); }
+.contador[hidden] { display: none; }
+.contador { display: inline-block; margin: 12px 0 0; padding: 4px 12px; border-radius: 99px; background: var(--tag); color: var(--tagtext); font-size: 13px; }
+.comentar { margin: 40px auto 0; max-width: 960px; padding: 0 16px; }
+.comentar .caja { border: 1.5px dashed #d8a7b1; border-radius: 12px; padding: 18px 20px; }
+.comentar h2 { margin: 0 0 8px; }
+.comentar p { margin: 0 0 14px; }
+.comentar a.boton { display: inline-block; padding: 9px 16px; border-radius: 8px; background: #3a3536; color: #fcf9f9; font-weight: 600; text-decoration: none; }
+@media (max-width: 700px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .indice a { display: inline-flex; align-items: center; min-height: 44px; }
+  .comentar a.boton { min-height: 44px; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  :root { --bg: #fff; --panel: #fff; }
+  body { background: #fff !important; font-size: 11pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .dw-embed, .indice, .comentar, .boton-tema { display: none !important; }
+  .card, .esquema, .tw, .kpi, .recuadro { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+@media screen { .dw-print { display: none; } }
+</style>
+<script>(function(){try{var x=localStorage.getItem("tema");if(x==="light"||x==="dark")document.documentElement.setAttribute("data-theme",x);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="https://silvia-mov.github.io/favicon.svg" type="image/svg+xml"><link rel="icon" href="https://silvia-mov.github.io/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="https://silvia-mov.github.io/apple-touch-icon.png">
+</head>
+<body>
+<div class="aviso-top">Proyecto independiente. No representa ni cuenta con el respaldo de ninguna institución pública ni de ningún gobierno.</div>
+<header><div class="wrap">
+  <p class="eyebrow">Productos estrella · Paraguay</p>
+  <h1>Productos estrella del Paraguay</h1>
+  <p class="lead">Productos que el Paraguay vende al mundo, contados de punta a punta: dónde se producen, a quién se venden, qué reglas tienen que cumplir para entrar a cada mercado y qué está cambiando. Con datos públicos, gráficos interactivos y esquemas para entender cada paso.</p>
+  <ul class="productos">
+    <li class="activo"><b>Azúcar orgánica</b>De la caña al mercado de Estados Unidos</li>
+    <li class="pronto"><b>Próximamente</b>Otros productos</li>
+  </ul>
+</div></header>
+
+<main class="wrap">
+<nav class="indice" aria-label="Secciones">
+  <a href="#resumen">En pocas palabras</a><a href="#cana">La caña y el azúcar</a><a href="#exportaciones">Exportaciones</a><a href="#vias">Cómo entra a EE. UU.</a><a href="#cambios">Qué cambió en 2025–2026</a><a href="#mercosur">El azúcar en el MERCOSUR</a><a href="#cuota">La cuota en el Paraguay</a><a href="#glosario">Glosario</a><a href="#descargas">Datos</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section id="resumen">
+  <h2>Azúcar orgánica: del Paraguay a Estados Unidos</h2>
+  <p>Estados Unidos es el principal destino del azúcar paraguayo y casi todo lo que compra es azúcar orgánico certificado. Hasta 2024, ese azúcar entraba sobre todo por dos cuotas con arancel bajo. Desde octubre de 2025, Estados Unidos dejó de ampliar la cuota de azúcar especial por la que entraba el orgánico, y la mayor parte pasó a pagar el arancel fuera de cuota, que equivale a cerca de la mitad del precio de exportación. Al mismo tiempo, el Paraguay quedó fuera de los aranceles adicionales que Estados Unidos aplica desde julio de 2026 y que sí alcanzan a sus principales competidores. El 25 de noviembre de 2026, Estados Unidos propuso un recargo adicional al azúcar fuera de cuota de todos los orígenes que, de aprobarse, dejaría al orgánico paraguayo sin esa vía de entrada.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">63%</div><div class="t">del azúcar exportado fue a EE. UU. en enero–septiembre de 2026</div></div>
+    <div class="kpi"><div class="v">95–100%</div><div class="t">de lo que EE. UU. le compra al Paraguay es orgánico certificado</div></div>
+    <div class="kpi alerta"><div class="v">89%</div><div class="t">entró fuera de cuota en 2026, contra menos del 9% hasta 2024</div></div>
+    <div class="kpi alerta"><div class="v">33%</div><div class="t">del valor se pagó en aranceles en 2026 (2,6% en 2024)</div></div>
+    <div class="kpi"><div class="v">7.258 t</div><div class="t">cuota propia del Paraguay para el año fiscal 2026 (valor crudo)</div></div>
+    <div class="kpi"><div class="v">USD 147</div><div class="t">menos por tonelada que paga el Paraguay frente a sus competidores desde julio de 2026</div></div>
+  </div>
+  <ul class="puntos">
+    <li><b>Destino principal.</b> EE. UU. compró el 46% del azúcar exportado en 2025 y el 63% entre enero y septiembre de 2026 (USD 19,6 millones; BCP).</li>
+    <li><b>Producto orgánico.</b> En el país, entre la mitad y dos tercios del azúcar producido es orgánico (MIC).</li>
+    <li><b>Cambio de vía.</b> Lo que entró fuera de cuota pasó de menos del 9% (2020–2024) al 37% en 2025 y al 89% en enero–septiembre de 2026.</li>
+    <li><b>Cuota propia sin usar en su totalidad.</b> De las 7.258 t asignadas para 2025-2026, al 21/09/2026 se había usado el 87,3% (CBP).</li>
+    <li><b>Ventaja arancelaria frágil.</b> Desde julio de 2026 el Paraguay no paga recargos adicionales; Brasil paga 25% + 12,5%, Colombia 12,5% y Argentina 10%. Depende de decisiones del Poder Ejecutivo de EE. UU. que pueden cambiar.</li>
+    <li><b>Propuesta nueva (no vigente).</b> El 25/11/2026, USTR propuso sumar 0,60 USD por kilo al azúcar refinado que entra fuera de cuota, de cualquier origen: esa vía pasaría de USD 357 a USD 957 por tonelada, más que el precio de exportación.</li>
+    <li><b>Un sector sensible también en el MERCOSUR.</b> Desde 1994, el azúcar es uno de los dos sectores que quedaron fuera del libre comercio y del arancel externo común del bloque.</li>
+  </ul>
+</section>
+
+<section id="cana">
+  <h2>1. La caña y el azúcar en el Paraguay</h2>
+  <p>La caña de azúcar es un cultivo de larga tradición en el Paraguay. En el año agrícola 2023/2024 se cultivaron 110.000 hectáreas, con una producción de 6,86 millones de toneladas de caña (INE, con datos del MAG). Esta cifra incluye tanto la caña que va a la industria (azúcar, alcohol y miel) como la que se usa para alimentar al ganado. Para 2024/2025, el MAG proyectó 6,19 millones de toneladas, un 9,8% menos, por un rendimiento por hectárea más bajo con casi la misma superficie.</p>
+
+  <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/UXE8Y/" title="Mapa: caña de azúcar por distrito (interactivo)" aria-label="Mapa interactivo" src="https://datawrapper.dwcdn.net/UXE8Y/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="720" loading="lazy"></iframe>
+    <p class="mirar"><b>Qué mirar:</b> la mancha oscura en el centro de la región oriental. Guairá reúne el 41% de la superficie (36.657 ha), seguido por Caaguazú (20.215 ha) y Cordillera (7.794 ha). Los distritos con más caña son Tebicuary (9.626 ha) e Independencia (8.273 ha), en Guairá.</p></div>
+
+  <div class="recuadro">
+    <h3>Menos fincas, más grandes</h3>
+    <p>Entre los censos agropecuarios de 2008 y 2022, las fincas con caña para la industria bajaron de 20.551 a 9.658 (−53%), pero la superficie subió de 81.885 a 90.333 hectáreas y la producción se mantuvo en unos 5 millones de toneladas. La estructura es doble: las fincas de menos de 20 hectáreas son el 83% de las fincas cañeras pero reúnen solo el 26% de la superficie, mientras que 31 fincas de 1.000 hectáreas o más concentran el 45%.</p>
+  </div>
+
+  <div class="esquema">
+    <h3>Qué sale de la caña</h3>
+    <p class="sub">La caña tiene varios destinos. El azúcar es el principal, pero no el único.</p>
+    <div class="cadena">
+      <div class="nodo"><b>Caña de azúcar</b><span class="c">9.658 fincas</span> con caña para la industria y 90.333 ha (Censo 2022). 454 fincas cañeras tienen certificación orgánica.</div>
+      <div class="flecha" aria-hidden="true">→</div>
+      <div class="nodo"><b>Ingenios</b><span class="c">11 registrados</span> en el MIC; 5 elaboran azúcar orgánico. Muelen de mayo a diciembre.</div>
+      <div class="flecha" aria-hidden="true">→</div>
+      <div class="nodo org"><b>Azúcar</b><span class="c">138.000 a 215.000 t</span> por año (2015–2021); entre el 50% y el 64% es orgánico.</div>
+      <div class="flecha" aria-hidden="true">→</div>
+      <div class="nodo"><b>Destino</b>Entre el 39% y el 52% se exporta (2018–2023); el resto se consume en el país. Lo exportado es casi todo orgánico.</div>
+    </div>
+    <div class="ramas">
+      <div class="rama"><b>Melaza</b>Subproducto del ingenio: en 2021 salió 1 t de melaza por cada 3 t de azúcar (61.700 t).</div>
+      <div class="rama"><b>Etanol</b>La caña aporta entre el 14% y el 21% del etanol del país; el resto sale de cereales.</div>
+      <div class="rama"><b>Caña para forraje</b>9.033 fincas y 13.129 ha la usan para alimentar al ganado.</div>
+      <div class="rama"><b>Miel de caña</b>143 fincas elaboran 1,07 millones de litros, sobre todo en Cordillera.</div>
+    </div>
+    <p class="fuente">Fuentes: MAG, Censo Agropecuario Nacional 2022; MIC, solicitudes de acceso a la información pública 54220, 57844, 65699, 73232 y 104617.</p>
+  </div>
+
+  <p>El azúcar orgánico es una parte central de esta cadena. Se produce sin agroquímicos de síntesis y bajo certificación, lo que permite venderlo a un precio mayor. El MAG estima que unos 7.000 productores orgánicos están asociados a organizaciones de comercio justo, y en 2021 la caña orgánica se pagó en finca 185.000 guaraníes por tonelada, un 28% más que la convencional (145.000 Gs/t). Por eso, lo que ocurra con el acceso del orgánico a Estados Unidos tiene efecto directo sobre el ingreso de la agricultura familiar.</p>
+  <p>En la industria, el MIC registra 11 ingenios; cinco elaboran azúcar orgánico (Hiberna Misiones, Coopersanjuba, La Felsina, Oficina Técnica Industrial y la Cooperativa Manduvirá). Según la UIP y el Centro Azucarero, en 2023 la producción fue de 170.885 toneladas, 52% orgánica, y se exportó cerca de un tercio, "casi la totalidad" orgánico.</p>
+
+  <div class="dos">
+    <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/aeZdj/" title="Producción de azúcar por tipo (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/aeZdj/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="440" loading="lazy"></iframe>
+      <p class="mirar"><b>Qué mirar:</b> la parte verde de cada barra. En todos los años, al menos la mitad del azúcar producido fue orgánico.</p></div>
+    <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/P7wq0/" title="Rendimiento de la caña por país (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/P7wq0/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="440" loading="lazy"></iframe>
+      <p class="mirar"><b>Qué mirar:</b> la línea gruesa del Paraguay. Mejoró desde 2012, pero una hectárea todavía rinde menos que en Brasil o Colombia.</p></div>
+  </div>
+
+  <div class="esquema">
+    <h3>El calendario: zafra paraguaya y año fiscal de EE. UU.</h3>
+    <p class="sub">Altura de cada barra: azúcar producido en cada mes de 2021. Los ingenios trabajan de mayo a diciembre; la cuota de EE. UU. se cuenta de octubre a septiembre.</p>
+    <div class="calendario" aria-label="Producción mensual de azúcar en 2021">
+      <div style="height:0" title="enero: 0 t"></div><div style="height:0" title="febrero: 0 t"></div><div style="height:0" title="marzo: 0 t"></div><div style="height:0" title="abril: 0 t"></div>
+      <div style="height:18.5%" title="mayo: 8.384 t"></div><div style="height:52.3%" title="junio: 23.668 t"></div><div style="height:100%" title="julio: 45.273 t"></div><div style="height:91.3%" title="agosto: 41.350 t"></div>
+      <div style="height:52%" title="septiembre: 23.532 t"></div><div style="height:34.2%" title="octubre: 15.496 t"></div><div style="height:39.9%" title="noviembre: 18.085 t"></div><div style="height:24.5%" title="diciembre: 11.105 t"></div>
+    </div>
+    <div class="meses"><span>ene</span><span>feb</span><span>mar</span><span>abr</span><span>may</span><span>jun</span><span>jul</span><span>ago</span><span>sep</span><span>oct</span><span>nov</span><span>dic</span></div>
+    <div class="franja"><span class="z">Zafra: los ingenios muelen caña (pico en julio)</span></div>
+    <div class="franja"><span class="fy1">Año fiscal de EE. UU. que termina el 30 de septiembre</span><span class="fy2">Empieza otro año fiscal: el 1 de octubre se abre la cuota nueva</span></div>
+    <p class="fuente">Fuente: MIC, producción declarada por los ingenios a la VUE, 2021 (solicitud de acceso a la información pública 54220). Total del año: 186.891 t de azúcar.</p>
+  </div>
+</section>
+
+<section id="exportaciones">
+  <h2>2. Exportaciones de azúcar 2011–2026</h2>
+  <p>Las exportaciones de azúcar (NCM 1701) cayeron de USD 89,7 millones en 2011 a USD 31,8 millones en 2025. La caída se explica sobre todo por las ventas a EE. UU., que bajaron de USD 62,0 millones a USD 14,5 millones en el mismo período. En 2026 hubo una recuperación: entre enero y septiembre se vendieron USD 19,6 millones a EE. UU., más que en todo 2025.</p>
+  <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/szDS3/" title="Exportaciones de azúcar por destino (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/szDS3/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="460" loading="lazy"></iframe>
+    <p class="mirar"><b>Qué mirar:</b> la parte azul. EE. UU. explica casi toda la caída de 2011 a 2025 y también la recuperación de 2026.</p></div>
+
+  <div class="dos">
+    <div class="tw"><table>
+      <caption>Principales destinos, 2025</caption>
+      <thead><tr><th>País</th><th class="n">Mill. USD</th><th class="n">Toneladas</th><th>% del total</th></tr></thead>
+      <tbody>
+        <tr><td>Estados Unidos</td><td class="n">14,51</td><td class="n">20.533</td><td><div class="barra"><span style="width:91px"></span>45,6</div></td></tr>
+        <tr><td>Suiza</td><td class="n">5,14</td><td class="n">6.932</td><td><div class="barra rosa"><span style="width:32px"></span>16,1</div></td></tr>
+        <tr><td>Alemania</td><td class="n">2,69</td><td class="n">3.277</td><td><div class="barra rosa"><span style="width:17px"></span>8,5</div></td></tr>
+        <tr><td>Canadá</td><td class="n">2,33</td><td class="n">2.841</td><td><div class="barra rosa"><span style="width:15px"></span>7,3</div></td></tr>
+        <tr><td>Países Bajos</td><td class="n">1,65</td><td class="n">2.214</td><td><div class="barra rosa"><span style="width:10px"></span>5,2</div></td></tr>
+        <tr><td>Francia</td><td class="n">1,43</td><td class="n">1.702</td><td><div class="barra rosa"><span style="width:9px"></span>4,5</div></td></tr>
+        <tr><td>Perú</td><td class="n">0,98</td><td class="n">1.395</td><td><div class="barra rosa"><span style="width:6px"></span>3,1</div></td></tr>
+        <tr><td>Bélgica</td><td class="n">0,66</td><td class="n">747</td><td><div class="barra rosa"><span style="width:4px"></span>2,1</div></td></tr>
+      </tbody></table></div>
+    <div class="tw"><table>
+      <caption>Azúcar certificado con destino a EE. UU.</caption>
+      <thead><tr><th>Año</th><th class="n">Toneladas</th><th>% del azúcar certificado</th></tr></thead>
+      <tbody>
+        <tr><td>2021</td><td class="n">69.332</td><td><div class="barra"><span style="width:113px"></span>75</div></td></tr>
+        <tr><td>2022</td><td class="n">46.952</td><td><div class="barra"><span style="width:102px"></span>68</div></td></tr>
+        <tr><td>2023</td><td class="n">44.189</td><td><div class="barra"><span style="width:107px"></span>71</div></td></tr>
+        <tr><td>2024</td><td class="n">30.701</td><td><div class="barra"><span style="width:84px"></span>56</div></td></tr>
+        <tr><td>2025</td><td class="n">20.233</td><td><div class="barra"><span style="width:80px"></span>53</div></td></tr>
+        <tr><td>2026 (ene–oct)</td><td class="n">29.475</td><td><div class="barra"><span style="width:102px"></span>68</div></td></tr>
+      </tbody></table></div>
+  </div>
+  <p class="fuente">Fuentes: BCP (SICEX), NCM 1701; VUE, exportaciones con certificado de origen (capítulo 1701).</p>
+  <p>El precio medio del azúcar vendido a EE. UU. fue de 0,71 USD por kilo en 2025 y de 0,70 en 2026, muy superior al del azúcar crudo convencional en el mercado internacional, lo que es coherente con un producto orgánico certificado. Fuera de EE. UU., los compradores son sobre todo europeos (Suiza, Alemania, Países Bajos y Francia), que en conjunto compraron más de un tercio del total en 2025. Taiwán aparece como un destino nuevo y todavía pequeño: 20 toneladas en 2022, 100 en 2024 y 386,7 en 2025 (MIC).</p>
+</section>
+
+<section id="vias">
+  <h2>3. Cómo entra el azúcar a los Estados Unidos</h2>
+  <p>EE. UU. protege su producción de azúcar con <b>cuotas arancelarias</b>. Una cuota arancelaria funciona en dos escalones: una cantidad fijada cada año puede entrar con un arancel mínimo (dentro de cuota) y todo lo que excede esa cantidad paga un arancel mucho más alto (fuera de cuota). No hay un límite absoluto de cantidad, pero el arancel alto hace que exportar fuera de cuota solo convenga a productos con buen precio, como el orgánico. Las cuotas se manejan por año fiscal, del 1 de octubre al 30 de septiembre, y se expresan en toneladas valor crudo, una medida que ajusta el peso del azúcar según su pureza.</p>
+
+  <div class="esquema">
+    <h3>Las tres vías de entrada del azúcar paraguayo</h3>
+    <p class="sub">Arancel por tonelada y qué parte del precio de exportación (unos USD 710 por tonelada) representa.</p>
+    <div class="vias">
+      <div class="via barata"><h4>1. Cuota propia (crudo)</h4>Una cantidad asignada al Paraguay. Cada envío necesita un certificado (CQE) que emite el MIC.<div class="precio">USD 14 / t</div><div class="medidor"><span style="width:1.9%"></span></div>1,9% del precio · 7.258 t por año</div>
+      <div class="via barata"><h4>2. Cuota de azúcar especial</h4>Una cuota mundial, por orden de llegada. Por acá entraba el orgánico refinado hasta 2025.<div class="precio">USD 37 / t</div><div class="medidor"><span style="width:5.1%"></span></div>5,1% del precio · 1.656 t para todo el mundo desde 2026</div>
+      <div class="via cara"><h4>3. Fuera de cuota</h4>Sin límite de cantidad, pero con el arancel completo. Hoy entra por acá casi todo.<div class="precio">USD 357 / t</div><div class="medidor"><span style="width:50.3%"></span></div>50,3% del precio (refinado u orgánico); crudo USD 339</div>
+    </div>
+    <p class="fuente">Fuente: USITC, Arancel de EE. UU. 2026 (capítulo 17, nota adicional 5). Con la propuesta de USTR del 25/11/2026 (no vigente), la vía 3 pasaría a USD 957 por tonelada, el 135% del precio.</p>
+  </div>
+
+  <ul class="puntos">
+    <li><b>Cuota propia de azúcar crudo.</b> EE. UU. asigna al Paraguay 7.258 toneladas valor crudo para el año fiscal 2026, de un total de 1.117.195 que reparte entre unos 40 países (USTR). El reparto entre países no depende de cuánto produce cada uno hoy: se basa en lo que cada país le vendió a EE. UU. entre 1975 y 1981 (Mitchell, 2004; Beghin y Elobeid, 2015). México no tiene cuota: entra sin arancel por el tratado de América del Norte, con límites de cantidad y precios mínimos fijados en los acuerdos de suspensión de 2014 (Carter et al., 2019). Cada envío debe llevar un Certificado de Elegibilidad (CQE), que emite el MIC (Decreto N.º 721/2013).</li>
+    <li><b>Cuota de azúcar especial.</b> Es parte de la cuota de azúcar refinado, no se asigna por país sino a nivel mundial y se usa por orden de llegada. El azúcar orgánico se considera azúcar especial desde 1996. Hasta el año fiscal 2025, el USDA ampliaba esta cuota cada año: según la Organic Trade Association, en el año fiscal 2025 entraron por esta vía 210.000 toneladas de orgánico.</li>
+    <li><b>Fuera de cuota.</b> Para el crudo, el arancel es unas 25 veces el de la cuota propia; para el refinado u orgánico, unas 10 veces el de la cuota de azúcar especial. Además, EE. UU. puede sumar recargos de salvaguardia cuando el precio baja o la cantidad sube: hasta 12,9 centavos por kilo en el crudo y 21,6 en el refinado.</li>
+  </ul>
+
+  <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/I4oGs/" title="Arancel por vía de entrada (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/I4oGs/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="420" loading="lazy"></iframe>
+    <p class="mirar"><b>Qué mirar:</b> el salto entre las dos primeras barras y las demás. Dentro de cuota el arancel no llega al 6% del precio; fuera de cuota se acerca a la mitad. Las barras rosas muestran la propuesta de USTR, que todavía no rige.</p></div>
+
+  <div class="esquema">
+    <h3>De la cuota de EE. UU. a cada ingenio</h3>
+    <p class="sub">Cómo se llega de la cuota total a lo que puede vender cada ingenio paraguayo (año fiscal 2026).</p>
+    <div class="embudo">
+      <div class="escalon e1"><b>1.117.195 t</b><br>Cuota mínima de azúcar crudo de EE. UU., repartida por USTR entre unos 40 países</div>
+      <div class="baja">↓ parte del Paraguay</div>
+      <div class="escalon e2"><b>7.258 t valor crudo</b><br>Asignación al Paraguay</div>
+      <div class="baja">↓ menos 2,17% de margen por polarización (Res. MIC 1314/2022)</div>
+      <div class="escalon e3"><b>7.100 t</b><br>Distribuidas por el MIC según exportaciones y producción de los dos últimos años</div>
+      <div class="ingenios" aria-label="Reparto por ingenio">
+        <div class="ing"><span>Azucarera Paraguaya</span><span class="b" style="width:100%"></span><span class="n">3.616 t</span></div>
+        <div class="ing"><span>La Felsina</span><span class="b" style="width:50.6%"></span><span class="n">1.828 t</span></div>
+        <div class="ing"><span>Oficina Técnica Industrial</span><span class="b" style="width:27.7%"></span><span class="n">1.002 t</span></div>
+        <div class="ing"><span>Hiberna Misiones</span><span class="b" style="width:18.1%"></span><span class="n">654 t</span></div>
+      </div>
+    </div>
+    <p class="fuente">Fuentes: USTR (FR 2025-15543); MIC, Resoluciones 1314/2022 y 1055/2025.</p>
+  </div>
+</section>
+
+<section id="cambios">
+  <h2>4. Qué cambió en 2025–2026</h2>
+  <h3>Se cerró la ampliación de la cuota de azúcar especial</h3>
+  <p>En julio de 2025, el USDA anunció que no ampliaría la cuota de azúcar especial para el año fiscal 2026, con el argumento de proteger a los productores de EE. UU.; para 2027 tampoco habrá ampliación (CBP, boletín QB 26-305). La cuota quedó en el mínimo que EE. UU. se comprometió a abrir en la OMC: 1.656 toneladas para todo el mundo, que se agotaron el segundo día del año fiscal. Desde octubre de 2025, casi todo el orgánico refinado que entra a EE. UU. paga el arancel fuera de cuota.</p>
+  <p>Las estadísticas de importación de EE. UU. distinguen el orgánico certificado y la vía por la que entra, lo que permite medir el cambio con precisión. Hasta 2024, más del 90% del azúcar paraguayo entraba dentro de cuota. En 2026 la vía de azúcar especial quedó en cero y el 89% entró fuera de cuota. Aun así, en nueve meses de 2026 el valor ya superó al de todo 2025 (USD 20,2 millones contra 15,3): la demanda de orgánico se mantiene, pero ahora con un costo mucho mayor. Según la OTA, el cierre de esta vía haría subir el precio del azúcar orgánico en EE. UU. un 30% en promedio.</p>
+
+  <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/8UbDO/" title="Importaciones de EE. UU. desde el Paraguay por vía (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/8UbDO/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="460" loading="lazy"></iframe>
+    <p class="mirar"><b>Qué mirar:</b> cómo el rosa (orgánico fuera de cuota) ocupa en 2025 y 2026 el lugar del verde (cuota de azúcar especial).</p></div>
+  <div class="dos">
+    <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/KTdK3/" title="Entradas mensuales dentro y fuera de cuota (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/KTdK3/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="460" loading="lazy"></iframe>
+      <p class="mirar"><b>Qué mirar:</b> el mes en que cambia el color. Hasta agosto de 2025 casi todo era verde; desde septiembre domina el rosa.</p></div>
+    <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/kgx0K/" title="Arancel pagado como % del valor (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/kgx0K/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="460" loading="lazy"></iframe>
+      <p class="mirar"><b>Qué mirar:</b> el salto de 2025 y 2026. De cada 100 dólares de azúcar, el arancel pasó de unos 2 a unos 33.</p></div>
+  </div>
+
+  <h3>Los aranceles adicionales</h3>
+  <p>Además del arancel de la cuota, en 2025 y 2026 EE. UU. aplicó varios recargos generales que cambiaron con rapidez. El Paraguay no está alcanzado por ninguna de las dos medidas que rigen desde julio de 2026; sus principales competidores, sí.</p>
+  <div class="esquema">
+    <h3>Línea de tiempo de los aranceles de EE. UU. que afectan al azúcar</h3>
+    <ul class="linea">
+      <li class="rojo"><span class="f">Abril de 2025</span>Aranceles "recíprocos" (ley de emergencia IEEPA): 10% para el Paraguay. Desde agosto, 50% para Brasil.</li>
+      <li class="rojo"><span class="f">Julio de 2025</span>El USDA anuncia que no ampliará la cuota de azúcar especial para el año fiscal 2026.</li>
+      <li class="rojo"><span class="f">1 y 2 de octubre de 2025</span>Empieza el año fiscal 2026: la cuota de azúcar especial (1.656 t para todo el mundo) se agota el segundo día.</li>
+      <li><span class="f">20 de febrero de 2026</span>La Corte Suprema de EE. UU. declara que los aranceles IEEPA no tienen sustento legal.</li>
+      <li class="rojo"><span class="f">24 de febrero a 24 de julio de 2026</span>Recargo general del 10% por 150 días (Sección 122), para todos los orígenes, azúcar incluido.</li>
+      <li><span class="f">22 de julio de 2026</span>Sección 301 contra prácticas de Brasil: 25% a sus productos, azúcar incluido. El Paraguay no está alcanzado.</li>
+      <li><span class="f">24 de julio de 2026</span>Sección 301 por trabajo forzoso, 60 economías: Brasil, Colombia y Costa Rica 12,5%; Argentina e India 10%. El Paraguay no está alcanzado.</li>
+      <li class="gris"><span class="f">25 de noviembre de 2026 (propuesta)</span>USTR propone un recargo fijo al azúcar fuera de cuota de todos los orígenes: 0,44 USD/kg el crudo y 0,60 USD/kg el refinado.</li>
+      <li class="gris"><span class="f">7 y 30 de diciembre de 2026; 14 de enero de 2027</span>Plazos para pedir hablar en la audiencia y para enviar comentarios escritos (expediente USTR-2026-0628); audiencia pública.</li>
+    </ul>
+  </div>
+
+  <div class="tw"><table>
+    <caption>Aranceles adicionales de EE. UU. 2025–2026 que afectan al azúcar</caption>
+    <thead><tr><th>Período</th><th>Medida</th><th>Paraguay</th><th>Competidores</th></tr></thead>
+    <tbody>
+      <tr><td>abr-2025 a 20/02/2026</td><td>Arancel "recíproco" (IEEPA)</td><td><span class="etq si">10%</span></td><td>Brasil: 10% + 40% desde ago-2025</td></tr>
+      <tr><td>24/02 a 24/07/2026</td><td>Recargo general (Sección 122)</td><td><span class="etq si">10%</span></td><td>Todos: 10%</td></tr>
+      <tr><td>desde 22/07/2026</td><td>Sección 301 sobre prácticas de Brasil</td><td><span class="etq no">No alcanzado</span></td><td>Brasil 25%</td></tr>
+      <tr><td>desde 24/07/2026</td><td>Sección 301 (trabajo forzoso), 60 economías</td><td><span class="etq no">No alcanzado</span></td><td>Brasil, Colombia y Costa Rica 12,5%; Argentina e India 10%</td></tr>
+      <tr><td>Propuesta del 25/11/2026 (no vigente)</td><td>Recargo fijo al azúcar fuera de cuota, todos los orígenes</td><td><span class="etq si">0,60 USD/kg refinado; 0,44 crudo</span></td><td>Los mismos montos; a Brasil le reemplaza el 25%</td></tr>
+    </tbody></table></div>
+  <p class="fuente">Nota: el azúcar dentro de cuota quedó exceptuado de la Sección 301 de trabajo forzoso, y la propuesta del 25/11/2026 alcanza solo al azúcar fuera de cuota. Fuentes: USTR, Federal Register 2026-14542 y 2026-24231; USTR, aviso del 23/07/2026; USITC, HTS 2026 (cap. 99); CEPAL (2026).</p>
+
+  <h3>La posición frente a los competidores</h3>
+  <p>En 2024, los principales proveedores de azúcar refinado de EE. UU. fueron Brasil (23,5%), México (20,7%), Colombia (13,0%), Guatemala (12,9%) y Argentina (7,4%). La participación del Paraguay bajó del 9,4% en 2016 al 2,8% en 2024. Desde julio de 2026, en la vía fuera de cuota el Paraguay paga solo el arancel general, mientras que Brasil, Colombia y Argentina pagan además recargos de entre 10% y 37,5%. Según la CEPAL, con ese cambio el arancel promedio que EE. UU. aplica a los productos paraguayos bajó del 12,8% al 7,1%. Es una ventaja relativa frente a los competidores, no una apertura del mercado, y puede revertirse con una nueva decisión del Poder Ejecutivo de EE. UU.</p>
+  <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/aeZ0K/" title="Participación en el azúcar refinado que importa EE. UU. (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/aeZ0K/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="440" loading="lazy"></iframe>
+    <p class="mirar"><b>Qué mirar:</b> Brasil y Colombia ganaron participación en la última década, mientras la del Paraguay se redujo desde 2017.</p></div>
+
+  <h3>La propuesta de USTR del 25 de noviembre de 2026</h3>
+  <p>USTR propuso modificar la medida contra Brasil: en lugar del 25%, aplicar un arancel adicional fijo por kilo al azúcar que entra fuera de cuota, de 0,44 USD/kg para el crudo de caña y de 0,60 USD/kg para el refinado, y aplicarlo a todos los orígenes. USTR explica que, como el azúcar es un producto homogéneo y Brasil es el mayor productor y exportador mundial, un recargo solo para Brasil podría eludirse: Brasil vendería a otros mercados y esos países enviarían su propia producción a EE. UU. Para el Paraguay la consecuencia sería directa: la línea 1701.99.50, por la que entró el 87% del valor vendido a EE. UU. en enero–septiembre de 2026 (USD 17,5 millones), pasaría a pagar USD 957 por tonelada, un 35% más que el precio de exportación. La cuota propia con CQE no está alcanzada por la propuesta. Los pedidos para hablar en la audiencia se reciben hasta el 7 de diciembre de 2026, los comentarios escritos hasta el 30 de diciembre de 2026 y la audiencia pública será el 14 de enero de 2027.</p>
+
+  <h3>Cuánto vale la ventaja frente a los competidores</h3>
+  <p>Para medirla se usó el <b>margen de preferencia relativo</b> de Fugazza y Nicita (2011), con el código en R de Porto (2023, sec. 3.3). El indicador compara el arancel que paga el Paraguay con el arancel promedio que pagan sus competidores en el mismo producto y el mismo mercado; cada competidor pesa según lo que le vendió a EE. UU. Se calculó para el orgánico fuera de cuota (HTS 1701.99.50.15), la vía por la que hoy entra casi todo el azúcar paraguayo. Ahí el Paraguay compite sobre todo con Brasil (47% de lo que vendieron los competidores en 2025–2026), Argentina (36%) y Colombia (12%).</p>
+  <div class="card"><iframe class="dw-embed" data-dw="https://datawrapper.dwcdn.net/0Cd39/" title="Margen de preferencia relativo (gráfico interactivo)" aria-label="Gráfico interactivo" src="https://datawrapper.dwcdn.net/0Cd39/" scrolling="no" frameborder="0" style="width:0;min-width:100% !important;border:none;" height="440" loading="lazy"></iframe>
+    <p class="mirar"><b>Qué mirar:</b> las barras sobre 0, cuando el Paraguay paga menos que sus competidores. Desde julio de 2026 la diferencia es de unos USD 147 por tonelada (20% del precio); con la propuesta de USTR bajaría a unos USD 50.</p></div>
+  <div class="tw"><table>
+    <caption>Arancel por tonelada de azúcar orgánico fuera de cuota, según origen (USD por tonelada)</caption>
+    <thead><tr><th>Origen</th><th class="n">2024, sin recargos</th><th class="n">IEEPA (nov-2025)</th><th class="n">Sección 122 (feb–jul 2026)</th><th class="n">Desde 24/07/2026</th><th class="n">Propuesta USTR</th><th class="n">Peso entre competidores</th></tr></thead>
+    <tbody>
+      <tr class="py"><td>Paraguay</td><td class="n">357</td><td class="n">430</td><td class="n">430</td><td class="n">357</td><td class="n">957</td><td class="n">–</td></tr>
+      <tr><td>Brasil</td><td class="n">357</td><td class="n">699</td><td class="n">426</td><td class="n">614</td><td class="n">1.043</td><td class="n">47,1%</td></tr>
+      <tr><td>Argentina</td><td class="n">357</td><td class="n">420</td><td class="n">420</td><td class="n">420</td><td class="n">1.020</td><td class="n">36,3%</td></tr>
+      <tr><td>Colombia</td><td class="n">277</td><td class="n">339</td><td class="n">339</td><td class="n">355</td><td class="n">820</td><td class="n">12,0%</td></tr>
+      <tr><td>India</td><td class="n">357</td><td class="n">754</td><td class="n">437</td><td class="n">437</td><td class="n">1.037</td><td class="n">2,2%</td></tr>
+      <tr><td>Costa Rica</td><td class="n">357</td><td class="n">422</td><td class="n">422</td><td class="n">438</td><td class="n">1.038</td><td class="n">2,0%</td></tr>
+      <tr><td><b>Promedio de competidores</b></td><td class="n">348</td><td class="n">549</td><td class="n">414</td><td class="n">504</td><td class="n">1.008</td><td class="n">100%</td></tr>
+      <tr><td><b>Margen relativo del Paraguay</b></td><td class="n">−10</td><td class="n">120</td><td class="n">−16</td><td class="n">147</td><td class="n">50</td><td></td></tr>
+    </tbody></table></div>
+  <p class="fuente">Colombia incluye la parte que entra sin arancel por el cupo de su tratado con EE. UU. Margen relativo = promedio de los competidores menos Paraguay. La tabla completa (con Tailandia, Austria y otros orígenes chicos) está en la descarga. Fuentes: elaboración propia con U.S. Census Bureau, USITC y avisos de USTR.</p>
+
+  <h3>El contexto del mercado</h3>
+  <p>El USDA proyecta para 2026/2027 una producción de azúcar en EE. UU. un 9% menor (7,7 millones de toneladas) e importaciones un 12% mayores (3,1 millones), en buena parte desde México (USDA FAS, noviembre de 2026). Por otra parte, los aranceles IEEPA pagados entre abril de 2025 y febrero de 2026 podrían ser devueltos a los importadores de EE. UU. tras el fallo de la Corte Suprema; el trámite corresponde al importador, no al exportador paraguayo.</p>
+</section>
+
+<section id="mercosur">
+  <h2>5. El azúcar en el MERCOSUR: un sector que nunca se armonizó</h2>
+  <p>El azúcar es uno de los sectores más sensibles de la región. Cuando en 1994 el MERCOSUR aprobó el arancel externo común, el Consejo del Mercado Común dejó fuera dos sectores, el automotor y el azucarero, y creó para cada uno un grupo de trabajo encargado de definir su régimen de transición. Mientras tanto, cada país puede mantener su propia protección para los azúcares de la partida 1701, con un solo límite: la protección aplicada a los socios no puede ser mayor que la aplicada al resto del mundo.</p>
+  <div class="esquema">
+    <h3>Más de 30 años sin régimen común</h3>
+    <ul class="linea">
+      <li><span class="f">1994 · Decisión CMC N.º 7/94, art. 10</span>El arancel externo común deja fuera al sector azucarero (y al automotor).</li>
+      <li><span class="f">1994 · Decisión CMC N.º 19/94</span>Un Grupo Ad Hoc debe definir, antes de 2001, un régimen para llevar el azúcar al libre comercio y al arancel común. Mientras, cada país mantiene su protección (arts. 3 y 4).</li>
+      <li><span class="f">1995 · Decisión CMC N.º 9/95</span>El Programa de Acción del MERCOSUR hasta el año 2000 vuelve a incluir el tema.</li>
+      <li class="rojo"><span class="f">1996 · Decisión CMC N.º 16/96</span>Los plazos ya están vencidos; se fija uno nuevo: 31 de mayo de 1997. El régimen nunca se aprueba.</li>
+      <li><span class="f">2019 · Decisión CMC N.º 9/19</span>El Grupo Ad Hoc del Sector Azucarero sigue en la estructura institucional del bloque.</li>
+      <li><span class="f">Julio de 2025</span>Brasil propone incluir el azúcar en el libre comercio regional; el Centro Azucarero y Alcoholero Paraguayo lo rechaza en las condiciones actuales y pide, si avanza, un cronograma con período de adecuación.</li>
+      <li class="gris"><span class="f">30 de junio de 2026 · Cumbre de Asunción</span>Los presidentes piden continuar los trabajos sobre el sector sucroalcoholero, con un estudio de diagnóstico en el marco del memorando BID-MERCOSUR.</li>
+    </ul>
+    <p class="fuente">Textos de las decisiones: <a href="https://silvia-mov.github.io/normativa-mercosur/">Normativa del MERCOSUR</a>.</p>
+  </div>
+  <p>La sensibilidad se explica por la diferencia de escala y por las políticas de apoyo. Brasil es el mayor productor y exportador mundial de azúcar, con un sector integrado al etanol, mientras que la producción paraguaya ronda las 170.000 toneladas por año. El Paraguay pidió en el MERCOSUR evaluar el efecto de las políticas brasileñas de apoyo al azúcar y al etanol (Pena et al., 2023, p. 41).</p>
+  <p>Este antecedente se conecta con lo que ocurre en EE. UU. por dos razones. Primero, el argumento de USTR para extender el recargo a todos los orígenes es el mismo riesgo que la región conoce desde 1994: que el azúcar brasileño desplazado de un mercado busque otros. Segundo, mientras el sector siga fuera del libre comercio del MERCOSUR, el mercado interno paraguayo conserva su protección frente a ese desvío.</p>
+</section>
+
+<section id="cuota">
+  <h2>6. La gestión de la cuota en el Paraguay</h2>
+  <p>El CQE lo emite la Dirección General de Comercio Exterior del MIC, en forma gratuita y en cinco días hábiles. Cada certificado se entrega en dos originales firmados por el Viceministro de Comercio y Servicios, con un número asignado por la Embajada de EE. UU. Para recibir cupo, los ingenios deben estar al día con sus obligaciones tributarias y de seguridad social y con sus informes mensuales de producción, venta y stock cargados en la VUE (Res. N.º 319 y 1055/2025).</p>
+  <div class="esquema">
+    <h3>¿Qué pasa con la cuota que un ingenio no va a usar?</h3>
+    <p class="sub">Lo regula la Resolución MIC 1314/2022 (arts. 7 a 12).</p>
+    <div class="ciclo">
+      <div class="paso"><b>Aviso</b><br>El ingenio informa al MIC, hasta el 30 de junio, la parte que no usará.</div>
+      <div class="paso"><b>Redistribución</b><br>Esa parte se reparte entre los demás ingenios, en la misma proporción del reparto original.</div>
+      <div class="paso"><b>Aceptación</b><br>Los demás ingenios tienen 15 días para aceptarla.</div>
+      <div class="paso malo"><b>Si no avisa</b><br>El MIC puede descontarle ese remanente en el período siguiente.</div>
+      <div class="paso malo"><b>Tres años sin uso</b><br>El ingenio que no usa su cupo tres años seguidos queda excluido.</div>
+    </div>
+  </div>
+  <p>Aun con ese mecanismo, la cuota propia no se aprovechó por completo en 2025-2026: al 21/09/2026, a nueve días del cierre del año fiscal, quedaban 921 toneladas valor crudo sin usar (CBP), y en 2025 los CQE cubrieron 4.323 toneladas (MIC). Para el año fiscal 2027, la asignación del Paraguay se mantiene en 7.258 toneladas valor crudo; al 23/11/2026 se habían usado 158 toneladas (2,2%). La cuota mundial de azúcar especial de 2027, de nuevo 1.656 toneladas, recibió pedidos por encima del cupo en el mismo momento de su apertura, el 1 de octubre de 2026 (CBP).</p>
+  <div class="tw"><table>
+    <caption>La cuota del Paraguay y su uso</caption>
+    <thead><tr><th>Concepto</th><th>Valor</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td>Cuota total de azúcar crudo de EE. UU. (año fiscal 2026)</td><td>1.117.195 t valor crudo</td><td>USTR, FR 2025-15543</td></tr>
+      <tr><td>Asignación al Paraguay</td><td>7.258 t valor crudo</td><td>USTR; CBP QB 25-303</td></tr>
+      <tr><td>Cuota distribuida por el MIC</td><td>7.100 t</td><td>MIC, Res. 1314/2022 y 1055/2025</td></tr>
+      <tr class="sub"><td>Azucarera Paraguaya S.A.</td><td>3.616 t</td><td>MIC, Res. 1055/2025</td></tr>
+      <tr class="sub"><td>La Felsina S.A.</td><td>1.828 t</td><td>MIC, Res. 1055/2025</td></tr>
+      <tr class="sub"><td>Oficina Técnica Industrial S.A.</td><td>1.002 t</td><td>MIC, Res. 1055/2025</td></tr>
+      <tr class="sub"><td>Hiberna Misiones S.A.</td><td>654 t</td><td>MIC, Res. 1055/2025</td></tr>
+      <tr><td>Uso al 21/09/2026</td><td>6.337 t (87,3%)</td><td>CBP, Commodity Status Report</td></tr>
+      <tr><td>CQE emitidos en 2025 (año calendario)</td><td>29 certificados, 4.323,3 t</td><td>MIC, Balance Anual de Gestión 2025, p. 43</td></tr>
+      <tr><td>Cuota de azúcar especial, todo el mundo (año fiscal 2026)</td><td>1.656 t, agotada el 02/10/2025</td><td>USTR; CBP</td></tr>
+      <tr><td>Asignación al Paraguay, año fiscal 2027</td><td>7.258 t valor crudo</td><td>CBP, 23/11/2026</td></tr>
+      <tr><td>Uso al 23/11/2026 (año fiscal 2027)</td><td>158 t (2,2%)</td><td>CBP, 23/11/2026</td></tr>
+    </tbody></table></div>
+  <p class="fuente">Los CQE se cuentan por año calendario y la cuota por año fiscal, por lo que no son directamente comparables.</p>
+  <div class="recuadro rosa">
+    <h3>Lo que no está publicado</h3>
+    <p>No hay cifras públicas de la cantidad de CQE emitidos por año fiscal: no aparecen en las memorias del MIC de 2023 y 2024 ni en los informes de rendición de cuentas de 2024 y 2025. De los repartos de la cuota entre ingenios, la única resolución publicada entre 2023 y 2026 es la 1055/2025. El MIC tampoco publica precios del azúcar ni la producción por ingenio con nombre (la entrega como empresas A a H).</p>
+  </div>
+</section>
+
+<section id="glosario">
+  <h2>Glosario</h2>
+  <div class="glosario">
+    <div><b>Cuota arancelaria</b>Una cantidad que entra cada año con arancel bajo; lo que la supera paga un arancel mucho más alto.</div>
+    <div><b>Dentro y fuera de cuota</b>Las dos tarifas de una cuota arancelaria. En el azúcar, la diferencia es de 10 a 25 veces.</div>
+    <div><b>CQE</b>Certificado de Elegibilidad para la cuota. Lo emite el MIC y acompaña cada envío de la cuota propia del Paraguay.</div>
+    <div><b>Valor crudo</b>Forma de medir el azúcar según su pureza: se ajustan los kilos según la polarización, para comparar azúcares distintos.</div>
+    <div><b>Polarización</b>Grado de pureza del azúcar (porcentaje de sacarosa), medido en grados. El refinado ronda los 99,5°; el crudo, unos 96°.</div>
+    <div><b>Año fiscal de EE. UU.</b>Del 1 de octubre al 30 de septiembre. La cuota del año fiscal 2026 corrió de octubre de 2025 a septiembre de 2026.</div>
+    <div><b>Azúcar especial</b>Azúcares que EE. UU. no produce o produce poco, como el orgánico. Tienen una cuota mundial propia, por orden de llegada.</div>
+    <div><b>Zafra</b>Época de cosecha y molienda de la caña. En el Paraguay, de mayo a diciembre.</div>
+    <div><b>Margen de preferencia relativo</b>Diferencia entre el arancel promedio de los competidores y el que paga el Paraguay, en el mismo producto y mercado.</div>
+    <div><b>Sección 301 y Sección 122</b>Leyes de comercio de EE. UU. que permiten aplicar recargos: la 301 por prácticas de otro país, la 122 por 150 días ante problemas de balanza de pagos.</div>
+  </div>
+</section>
+
+<section id="descargas">
+  <h2>Datos para descargar</h2>
+  <p>Cada cuadro está en CSV y en Excel. El Excel completo reúne todas las series con sus fuentes.</p>
+  <ul class="descargas">
+    <li>Todas las series (Excel completo)<span><a href="datos/azucar_todos_los_datos.xlsx">Excel</a></span></li>
+    <li>Caña por distrito, 2022<span><a href="datos/azucar_cana_por_distrito.csv">CSV</a> <a href="datos/azucar_cana_por_distrito.xlsx">Excel</a></span></li>
+    <li>Producción por tipo<span><a href="datos/azucar_produccion.csv">CSV</a> <a href="datos/azucar_produccion.xlsx">Excel</a></span></li>
+    <li>Zafra 2021 por mes<span><a href="datos/azucar_zafra_2021.csv">CSV</a> <a href="datos/azucar_zafra_2021.xlsx">Excel</a></span></li>
+    <li>Rendimiento de la caña<span><a href="datos/azucar_rendimiento_cana.csv">CSV</a> <a href="datos/azucar_rendimiento_cana.xlsx">Excel</a></span></li>
+    <li>Exportaciones 2011–2026<span><a href="datos/azucar_exportaciones.csv">CSV</a> <a href="datos/azucar_exportaciones.xlsx">Excel</a></span></li>
+    <li>Destinos 2025<span><a href="datos/azucar_destinos_2025.csv">CSV</a> <a href="datos/azucar_destinos_2025.xlsx">Excel</a></span></li>
+    <li>Azúcar certificado a EE. UU. (VUE)<span><a href="datos/azucar_vue_eeuu.csv">CSV</a> <a href="datos/azucar_vue_eeuu.xlsx">Excel</a></span></li>
+    <li>Arancel por vía de entrada<span><a href="datos/azucar_arancel_por_via.csv">CSV</a> <a href="datos/azucar_arancel_por_via.xlsx">Excel</a></span></li>
+    <li>Importaciones de EE. UU. por vía<span><a href="datos/azucar_eeuu_por_via.csv">CSV</a> <a href="datos/azucar_eeuu_por_via.xlsx">Excel</a></span></li>
+    <li>Entradas mensuales 2025–2026<span><a href="datos/azucar_eeuu_mensual.csv">CSV</a> <a href="datos/azucar_eeuu_mensual.xlsx">Excel</a></span></li>
+    <li>Arancel pagado (% del valor)<span><a href="datos/azucar_arancel_efectivo.csv">CSV</a> <a href="datos/azucar_arancel_efectivo.xlsx">Excel</a></span></li>
+    <li>Aranceles adicionales<span><a href="datos/azucar_aranceles_adicionales.csv">CSV</a> <a href="datos/azucar_aranceles_adicionales.xlsx">Excel</a></span></li>
+    <li>Participación en EE. UU.<span><a href="datos/azucar_participacion_eeuu.csv">CSV</a> <a href="datos/azucar_participacion_eeuu.xlsx">Excel</a></span></li>
+    <li>Margen relativo<span><a href="datos/azucar_margen_relativo.csv">CSV</a> <a href="datos/azucar_margen_relativo.xlsx">Excel</a></span></li>
+    <li>Arancel por país de origen<span><a href="datos/azucar_arancel_por_pais.csv">CSV</a> <a href="datos/azucar_arancel_por_pais.xlsx">Excel</a></span></li>
+    <li>Cuota y uso<span><a href="datos/azucar_cuota_y_uso.csv">CSV</a> <a href="datos/azucar_cuota_y_uso.xlsx">Excel</a></span></li>
+  </ul>
+</section>
+
+<section id="notas">
+  <h2>Notas metodológicas</h2>
+  <ul class="puntos">
+    <li>El BCP usa año calendario y la cuota de EE. UU. año fiscal (octubre a septiembre), por lo que las cifras no son directamente comparables.</li>
+    <li>La cuota se expresa en toneladas valor crudo y las exportaciones en kilos netos.</li>
+    <li>Dentro de cuota: códigos HTS 1701.xx.10; fuera de cuota: 1701.xx.50 (nota adicional 5 del capítulo 17).</li>
+    <li>El arancel calculado por el U.S. Census Bureau es una estimación y subestima lo pagado: una parte de las operaciones fuera de cuota se registra con códigos de régimen 19 y 79 ("arancel no calculado"), que figuran con arancel cero.</li>
+    <li>Margen de preferencia relativo: arancel por tonelada de cada origen = 357,4 USD (fuera de cuota) + recargo fijo de la propuesta (600 USD, solo en ese escenario) + recargo porcentual × valor unitario del origen en enero–septiembre de 2026 (Census). Pesos: importaciones de EE. UU. de cada competidor en 2025 y enero–septiembre de 2026. La parte del azúcar de Colombia que entra por el cupo de su tratado (22%) se toma con arancel cero.</li>
+    <li>Los datos de producción por tipo de azúcar del MIC llegan hasta 2021; para 2023 se usa la estimación de la UIP y el Centro Azucarero.</li>
+    <li>Mapa: el mapa base de distritos es anterior a la creación de Laurel, Maracaná y Puerto Adela (Canindeyú), Arroyito y Paso Horqueta (Concepción), San Vicente Pancholo (San Pedro), María Antonia (Paraguarí), Cerro Corá (Amambay) y Campo Aceval (Presidente Hayes); sus datos están en la descarga. De ellos, solo Laurel tiene una superficie importante (5.710 ha).</li>
+    <li>Las cifras y posiciones del sector privado (UIP, Centro Azucarero, OTA) se citan como tales.</li>
+  </ul>
+</section>
+
+<section id="fuentes">
+  <h2>Fuentes</h2>
+  <ul class="biblio">
+    <li>Associated Press (2025, 18 de septiembre). Organic food prices could soar as US imposes import restrictions and new tariffs on specialty sugar.</li>
+    <li>Banco Central del Paraguay (BCP) (2026). Estadísticas de comercio exterior, SICEX, NCM 1701, 2011–2026. <a href="https://www.bcp.gov.py">bcp.gov.py</a></li>
+    <li>Beghin, J. C. y Elobeid, A. (2015). The impact of the U.S. sugar program redux. <i>Applied Economic Perspectives and Policy</i>, 37(1), 1–33. <a href="https://doi.org/10.1093/aepp/ppu028">doi.org/10.1093/aepp/ppu028</a></li>
+    <li>Carter, C. A., Saitone, T. L. y Schaefer, K. A. (2019). Managed trade: the US–Mexico sugar suspension agreements. <i>Canadian Journal of Economics</i>, 52(3), 1195–1222. <a href="https://doi.org/10.1111/caje.12393">doi.org/10.1111/caje.12393</a></li>
+    <li>CEPAL (2026). Perspectivas del Comercio Internacional de América Latina y el Caribe 2026, cap. I.</li>
+    <li>Centro de Estudios Económicos de la UIP y Centro Azucarero y Alcoholero Paraguayo (2025). Industrias azucareras y alcoholeras. Informe técnico.</li>
+    <li>FAO (2026). FAOSTAT: matriz detallada del comercio (TM) y cultivos y productos de ganadería (QCL). <a href="https://www.fao.org/faostat/es/#data">fao.org/faostat</a></li>
+    <li>Fugazza, M. y Nicita, A. (2011). On the importance of market access for trade. UNCTAD, Policy Issues in International Trade and Commodities, N.º 51.</li>
+    <li>Instituto Nacional de Estadística (INE) (2026). Compendio Estadístico 2024, cuadros 6.1 y 8.1.</li>
+    <li>La Nación (2025, 12 de julio). Gremio rechaza liberar el comercio de azúcar en el Mercosur.</li>
+    <li>Mitchell, D. (2004). Sugar policies: opportunity for change. World Bank Policy Research Working Paper 3222. <a href="https://doi.org/10.1596/1813-9450-3222">doi.org/10.1596/1813-9450-3222</a></li>
+    <li>Ministerio de Agricultura y Ganadería (MAG) (2025). VI Censo Agropecuario Nacional 2022, Vol. 1 cuadro 28 y Vol. 3 cuadro 39. Geoportal, datos tabulados.</li>
+    <li>MAG (2022, 2023). Respuestas a las solicitudes de acceso a la información pública N.º 55919 y 65699. <a href="https://informacionpublica.paraguay.gov.py">informacionpublica.paraguay.gov.py</a></li>
+    <li>MERCOSUR, Consejo del Mercado Común. Decisiones CMC N.º 7/94, 19/94, 9/95, 16/96 y 9/19. <a href="https://silvia-mov.github.io/normativa-mercosur/">Normativa del MERCOSUR</a></li>
+    <li>MERCOSUR (2026, 30 de junio). Comunicado Conjunto de los Presidentes de los Estados Partes, LXVIII Cumbre, Asunción.</li>
+    <li>Ministerio de Industria y Comercio (MIC) (2022). Resolución N.º 1314/2022, modalidad de distribución de la cuota de azúcar a EE. UU.</li>
+    <li>MIC (2025). Resolución N.º 1055/2025, exportación de 7.100 t de azúcar a EE. UU., período 2025-2026.</li>
+    <li>MIC (2026). Balance Anual de Gestión Pública 2025, pp. 43 y 56.</li>
+    <li>MIC (2026). Certificado de exportación de azúcar a EE. UU. (ficha del trámite).</li>
+    <li>MIC (2022, 2023, 2026). Respuestas a las solicitudes de acceso a la información pública N.º 54220, 57844, 73232 y 104617.</li>
+    <li>Organización Mundial del Comercio (2018). Lista consolidada de concesiones de los Estados Unidos, contingentes USAQ028 y USAQ033.</li>
+    <li>Organic Trade Association (2025, 15 de julio). USDA blocks Specialty Sugar Quota, driving up cost of organic sugar.</li>
+    <li>Pena, C., Zelicovich, J., Thorstensen, V. y Mota, C. (2023). Informe MERCOSUR N.º 26. BID-INTAL, IDB-TN-2863.</li>
+    <li>Porto, M. (2023). Using R for trade policy analysis (2.ª ed.), sec. 3.3. Springer. <a href="https://doi.org/10.1007/978-3-031-35044-3">doi.org/10.1007/978-3-031-35044-3</a></li>
+    <li>Presidencia de la República del Paraguay (2013). Decreto N.º 721, del 19 de noviembre de 2013.</li>
+    <li>U.S. Census Bureau (2026). International Trade API: imports for consumption by HTS 10-digit commodity and country, 2020–2026.</li>
+    <li>U.S. Customs and Border Protection (CBP) (2025, 2026). Quota Bulletins QB 25-303 y QB 26-305; Commodity Status Report (21/09 y 23/11/2026); CSMS N.º 70137850.</li>
+    <li>USDA FAS (2026). Sugar: World Markets and Trade (noviembre de 2026); Sugar Import Program.</li>
+    <li>U.S. International Trade Commission (USITC) (2026). Harmonized Tariff Schedule of the United States 2026, caps. 17 y 99.</li>
+    <li>Office of the U.S. Trade Representative (USTR) (2025). Fiscal Year 2026 tariff-rate quota allocations for raw cane sugar (FR Doc. 2025-15543).</li>
+    <li>USTR (2026). Federal Register 2026-14542 (20/07/2026) y 2026-24231 (30/11/2026); aviso del 23/07/2026 sobre trabajo forzoso.</li>
+    <li>Ventanilla Única de Exportación (VUE) (2026). Exportaciones con certificado de origen por categoría y país de destino, 2021–2026.</li>
+  </ul>
+  <p class="aviso">Análisis personal elaborado con datos públicos. No representa la posición de ninguna institución.</p>
+</section>
+</main>
+
+
+<section class="comentar" id="comentarios">
+  <div class="caja">
+    <h2>¿Una duda, un error o una sugerencia?</h2>
+    <p>Dejá tu comentario de forma anónima: no se pide nombre ni correo, y solo lo lee la autora de la página.</p>
+    <a class="boton" href="https://forms.gle/Vis1NdaswVxbDw446" target="_blank" rel="noopener">Dejar un comentario</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Proyectos independientes con datos públicos. Código en <a href="https://github.com/silvia-mov">github.com/silvia-mov</a>.
+    <p id="contador" class="contador" hidden></p>
+  </div>
+</footer>
+<!-- Contador de visitas sin cookies (GoatCounter) -->
+<script data-goatcounter="https://silvia-mov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var base = "https://silvia-mov.goatcounter.com/counter/";
+  var caja = document.getElementById("contador"), partes = [];
+  function pedir(ruta) {
+    return fetch(base + encodeURIComponent(ruta) + ".json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.count ? String(j.count).replace(/[,\u202f ]/g, ".") : null; })
+      .catch(function () { return null; });
+  }
+  function mostrar() { if (caja && partes.length) { caja.textContent = "Esta página tuvo " + partes.join(" y ") + "."; caja.hidden = false; } }
+  pedir(location.pathname).then(function (v) { if (v) { partes.unshift(v + " visitas"); mostrar(); } });
+})();
+</script>
+<script>
+/* Botón Claro / Oscuro: la página recuerda la elección (si el navegador lo permite). */
+(function () {
+  var r = document.documentElement;
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "boton-tema";
+  var st = document.createElement("style");
+  st.textContent = ".boton-tema{position:fixed;top:10px;right:12px;z-index:50;font:600 13px/1 'Public Sans',system-ui,sans-serif;padding:8px 12px;border-radius:99px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--text,#222);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}@media print{.boton-tema{display:none}}@media (min-width:701px){.aviso-top{padding-right:150px!important;padding-left:150px!important}}@media (max-width:700px){.boton-tema{top:6px;right:8px;font-size:12px;padding:6px 9px}.aviso-top{padding-right:108px!important;text-align:left!important}}";
+  document.head.appendChild(st);
+  function sistema() { return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+  function aplicar(t) {
+    if (t) r.setAttribute("data-theme", t); else r.removeAttribute("data-theme");
+    var ef = t || sistema();
+    document.querySelectorAll('picture source[media*="prefers-color-scheme"], picture source[data-orig]').forEach(function (s) {
+      if (!s.dataset.orig) s.dataset.orig = s.media;
+      s.media = t ? (ef === "dark" ? "all" : "not all") : s.dataset.orig;
+    });
+    b.textContent = ef === "dark" ? "Modo claro" : "Modo oscuro";
+    b.setAttribute("aria-label", ef === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+  }
+  var guardado = null;
+  try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  aplicar(guardado === "light" || guardado === "dark" ? guardado : null);
+  b.addEventListener("click", function () {
+    var nuevo = (r.getAttribute("data-theme") || sistema()) === "dark" ? "light" : "dark";
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+    aplicar(nuevo);
+  });
+  document.body.appendChild(b);
+})();
+</script>
+<script>
+/* Datawrapper: alto automático y modo claro/oscuro sincronizado con el botón de la página */
+(function () {
+  window.addEventListener("message", function (e) {
+    var h = e.data && e.data["datawrapper-height"]; if (!h) return;
+    document.querySelectorAll("iframe.dw-embed").forEach(function (f) { if (f.contentWindow === e.source) for (var k in h) f.style.height = h[k] + "px"; });
+  });
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function oscuro() { var t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : mq.matches; }
+  function aplicar() {
+    var d = oscuro();
+    document.querySelectorAll("iframe.dw-embed").forEach(function (f) {
+      var u = f.getAttribute("data-dw") + "?dark=" + d; if (f.getAttribute("src") !== u) f.setAttribute("src", u);
+    });
+  }
+  new MutationObserver(aplicar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (mq.addEventListener) mq.addEventListener("change", aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>
