@@ -267,6 +267,25 @@ def exportado():
                    "Sin datos oficiales de producción de 2022 y 2024.", {"transpose": True, "column-format": {"Año": {"type": "text"}}})
 
 
+def uso_cuota():
+    """Uso de la cuota propia de azúcar crudo del Paraguay por año fiscal (tabla 3 de los informes finales del USDA FAS)."""
+    g = leer("azucar_uso_cuota")
+    guardar(g, "azucar_uso_cuota")
+    guardar(leer("azucar_cqe_por_anio_fiscal"), "azucar_cqe_por_anio_fiscal")
+    w = pd.DataFrame({"Año fiscal": g["Año fiscal"].astype(str), "Uso de la cuota (%)": g["Uso de la cuota (%)"]})
+    bajos = {a: ROSA for a, x in zip(w["Año fiscal"], w["Uso de la cuota (%)"]) if x < 90}
+    n90 = int((g["Entradas dentro de la cuota (t valor crudo)"] >= 0.9 * 7258).sum())
+    return grafico("uso_cuota", "column-chart",
+                   f"El Paraguay usó al menos el 90% de su cuota en {n90} de los últimos {len(g)} años", w,
+                   {"intro": "Azúcar que entró a EE. UU. dentro de la cuota propia del Paraguay (7.258 toneladas valor crudo por año), "
+                             "% de la cuota. En rosa, los años con menos del 90%.", "number-format": "0.0", "number-append": "%",
+                    **fuente("USDA FAS, informes finales de azúcar de cada año fiscal (tabla 3)", "https://www.fas.usda.gov/programs/tariff-rate-quota-trq-program-sugar")},
+                   {"base-color": VERDE, "custom-colors": bajos, "show-values": True, "valueLabels": {"show": "always", "format": "0.0"},
+                    "value-label-format": "0.0", "grid-lines": "show", "y-grid-format": "0", "custom-range": ["0", "100"]},
+                   "El año fiscal de EE. UU. va de octubre a septiembre (2026 = oct. 2025 a sep. 2026). "
+                   "La cuota del Paraguay fue de 7.258 t todos estos años.", {"column-format": {"Año fiscal": {"type": "text"}}})
+
+
 def tablas():
     guardar(X["T_destinos_2025"].assign(País=["Estados Unidos", "Suiza", "Alemania", "Canadá", "Países Bajos", "Francia", "Perú", "Bélgica"]),
             "azucar_destinos_2025")
@@ -285,5 +304,6 @@ if __name__ == "__main__":
     margen()
     arancel_efectivo()
     mensual()
+    uso_cuota()
     rendimiento()
     mapa()
