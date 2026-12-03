@@ -243,6 +243,30 @@ def mapa():
     return cid
 
 
+def exportado():
+    """Parte de la producción que se exporta: producción del MIC y exportaciones oficiales de FAOSTAT (marca A).
+    La producción y el consumo del balance de FAOSTAT no se usan: son estimados y no coinciden con el MIC."""
+    p = leer("azucar_produccion")[["Año", "Total (t)", "Fuente"]].rename(columns={"Total (t)": "Producción (t)", "Fuente": "Fuente de la producción"})
+    e = leer("azucar_faostat_exportaciones")[["Año", "Total exportado (t)"]]
+    g = p.merge(e, on="Año")
+    g["Exportado (% de la producción)"] = (100 * g["Total exportado (t)"] / g["Producción (t)"]).round(1)
+    g["Fuente de la exportación"] = "FAOSTAT, SCL (dato oficial, marca A)"
+    guardar(g, "azucar_exportado_produccion")
+    w = pd.DataFrame({"Año": g["Año"], "Exportado": (g["Total exportado (t)"] / 1000).round(1),
+                      "Queda en el país": ((g["Producción (t)"] - g["Total exportado (t)"]) / 1000).round(1)})
+    lo, hi = g["Exportado (% de la producción)"].min(), g["Exportado (% de la producción)"].max()
+    return grafico("exportado", "stacked-column-chart",
+                   f"El Paraguay exporta entre el {lo:.0f}% y el {hi:.0f}% del azúcar que produce", w,
+                   {"intro": "Producción de azúcar dividida en lo exportado y lo que queda en el país, miles de toneladas.",
+                    "number-format": "0,0.0", "number-append": " mil t",
+                    **fuente("MIC (producción); FAOSTAT (exportaciones, datos oficiales)", "https://www.fao.org/faostat/es/#data/SCL")},
+                   {"custom-colors": {"Exportado": AZUL, "Queda en el país": MENTA}, "show-color-key": True,
+                    "grid-lines": "show", "y-grid-format": "0,0", "tooltip-number-format": "0,0.0"},
+                   "% exportado: " + "; ".join(f"{a}: {str(x).replace('.', ',')}%" for a, x in zip(g["Año"], g["Exportado (% de la producción)"]))
+                   + ". Aproximado: lo exportado en un año puede venir de la zafra anterior, y lo que queda incluye consumo y existencias. "
+                   "Sin datos oficiales de producción de 2022 y 2024.", {"transpose": True, "column-format": {"Año": {"type": "text"}}})
+
+
 def tablas():
     guardar(X["T_destinos_2025"].assign(País=["Estados Unidos", "Suiza", "Alemania", "Canadá", "Países Bajos", "Francia", "Perú", "Bélgica"]),
             "azucar_destinos_2025")
@@ -253,6 +277,7 @@ def tablas():
 if __name__ == "__main__":
     tablas()
     produccion()
+    exportado()
     exportaciones()
     arancel_por_via()
     eeuu_por_via()
