@@ -233,6 +233,44 @@ def rendimiento():
                    "Datos de los institutos nacionales y estimaciones de la FAO.")
 
 
+def cana():
+    """Superficie y producción de caña: Síntesis Estadísticas del MAG (cuadro 08, cada una trae también el año anterior),
+    INE (2023/24) y MAG, solicitud AIP 89057 (proyección 2024/25). 2021/22 y 2022/23 no están publicados."""
+    filas = [("2008/09", 100000, 4800000, "MAG, Producción Agropecuaria 2009/10"),
+             ("2009/10", 100000, 5130941, "MAG, Síntesis Estadística 2010/11"),
+             ("2010/11", 104055, 5339010, "MAG, Síntesis Estadística 2010/11"),
+             ("2011/12", 115000, 4186000, "MAG, Síntesis Estadística 2011/12"),
+             ("2012/13", 116000, 5544797, "MAG, Síntesis Estadística 2012/13"),
+             ("2013/14", 118000, 6372000, "MAG, Síntesis Estadística 2014/15"),
+             ("2014/15", 120000, 6701433, "MAG, Síntesis Estadística 2014/15"),
+             ("2015/16", 120000, 6708000, "MAG, Síntesis Estadística 2015/16"),
+             ("2016/17", 118000, 6608000, "MAG, Síntesis Estadística 2016/17"),
+             ("2017/18", 110000, 6160000, "MAG, Síntesis Estadística 2017/18"),
+             ("2018/19", 103000, 5819500, "MAG, Síntesis Estadística 2018/19"),
+             ("2019/20", 105000, 7430975, "MAG, Síntesis Estadística 2019/20"),
+             ("2020/21", 105000, 7221100, "MAG, Síntesis Estadística 2020/21"),
+             ("2021/22", None, None, "Sin publicar"),
+             ("2022/23", None, None, "Sin publicar"),
+             ("2023/24", 110000, 6864550, "INE, Compendio Estadístico 2024 (datos del MAG)"),
+             ("2024/25*", 110600, 6193600, "MAG, solicitud de acceso a la información pública N.º 89057")]
+    g = pd.DataFrame(filas, columns=["Año agrícola", "Superficie (ha)", "Producción (t)", "Fuente"])
+    g["Rendimiento (t/ha)"] = (g["Producción (t)"] / g["Superficie (ha)"]).round(1)
+    g = g[["Año agrícola", "Superficie (ha)", "Producción (t)", "Rendimiento (t/ha)", "Fuente"]]
+    guardar(g, "azucar_cana_superficie_produccion")
+    w = pd.DataFrame({"Año agrícola": g["Año agrícola"], "Producción (millones de t)": (g["Producción (t)"] / 1e6).round(2)})
+    return grafico("cana", "column-chart",
+                   "La producción de caña subió con casi la misma superficie", w,
+                   {"intro": "Producción de caña de azúcar por año agrícola, millones de toneladas. Incluye la caña para la industria y la "
+                             "forrajera.", "number-format": "0.00",
+                    **fuente("MAG, Síntesis Estadísticas (cuadro 08); INE; MAG, solicitud AIP 89057",
+                             "https://github.com/silvia-mov/productos-estrella-paraguay")},
+                   {"base-color": VERDE, "custom-colors": {"2024/25*": ROSA}, "show-values": True,
+                    "valueLabels": {"show": "always", "format": "0.0"}, "value-label-format": "0.0", "grid-lines": "show",
+                    "y-grid-format": "0"},
+                   "La superficie se mantuvo entre 100.000 y 120.000 ha en todo el período. 2021/22 y 2022/23: sin datos publicados. "
+                   "* Proyección del MAG.", {"column-format": {"Año agrícola": {"type": "text"}}})
+
+
 def mapa():
     import requests as rq
     g = leer("azucar_cana_por_distrito").rename(columns={"Código": "cod", "Hectáreas": "Hectareas"})
@@ -362,4 +400,5 @@ if __name__ == "__main__":
     uso_cuota()
     precio_interno()
     rendimiento()
+    cana()
     mapa()
