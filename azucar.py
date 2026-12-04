@@ -255,6 +255,7 @@ def cana():
              ("2024/25*", 110600, 6193600, "MAG, solicitud de acceso a la información pública N.º 89057")]
     g = pd.DataFrame(filas, columns=["Año agrícola", "Superficie (ha)", "Producción (t)", "Fuente"])
     g["Rendimiento (t/ha)"] = (g["Producción (t)"] / g["Superficie (ha)"]).round(1)
+    g[["Superficie (ha)", "Producción (t)"]] = g[["Superficie (ha)", "Producción (t)"]].astype("Int64")
     g = g[["Año agrícola", "Superficie (ha)", "Producción (t)", "Rendimiento (t/ha)", "Fuente"]]
     guardar(g, "azucar_cana_superficie_produccion")
     w = pd.DataFrame({"Año agrícola": g["Año agrícola"], "Producción (millones de t)": (g["Producción (t)"] / 1e6).round(2)})
