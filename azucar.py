@@ -286,6 +286,41 @@ def uso_cuota():
                    "La cuota del Paraguay fue de 7.258 t todos estos años.", {"column-format": {"Año fiscal": {"type": "text"}}})
 
 
+def precio_interno(ruta_ipc=None):
+    """Precio del azúcar al consumidor en el país: IPC del BCP (anexo estadístico AE_IPC.xlsx), base dic. 2017 = 100.
+    El BCP no publica el azúcar sola: el subgrupo es "Azúcar, dulces y helados" (cuadro 8). Con ruta_ipc se vuelve a extraer."""
+    if ruta_ipc:
+        c8 = pd.read_excel(ruta_ipc, sheet_name="CUADRO 8", header=None, skiprows=11)
+        c3 = pd.read_excel(ruta_ipc, sheet_name="CUADRO 3", header=None, skiprows=10)
+        a = pd.DataFrame({"Mes": pd.to_datetime(c8[0], errors="coerce"), "Azúcar, dulces y helados": pd.to_numeric(c8[6], errors="coerce")})
+        b = pd.DataFrame({"Mes": pd.to_datetime(c3[0], errors="coerce"), "Alimentación y bebidas no alcohólicas": pd.to_numeric(c3[1], errors="coerce"),
+                          "Índice general": pd.to_numeric(c3[13], errors="coerce")})
+        g = a.dropna().merge(b.dropna(), on="Mes")
+        g["Mes"] = g["Mes"].dt.strftime("%Y-%m")
+        for c in g.columns[1:]:
+            g[c] = g[c].round(2)
+        g["Fuente"] = "BCP, Anexo estadístico del IPC (cuadros 3 y 8), base diciembre 2017 = 100"
+        guardar(g, "azucar_ipc_bcp")
+    g = leer("azucar_ipc_bcp")
+    w = g[g["Mes"] >= "2012-01"].drop(columns="Fuente").copy()
+    w["Mes"] = w["Mes"] + "-01"
+    u = w.iloc[-1]
+    az, ge = u["Azúcar, dulces y helados"], u["Índice general"]
+    mes = pd.to_datetime(u["Mes"]).strftime("%m/%Y")
+    return grafico("precio_interno", "d3-lines",
+                   f"Desde 2017, el azúcar y los dulces subieron un {az - 100:.0f}% en el país; el índice general, un {ge - 100:.0f}%", w,
+                   {"intro": "Índice de precios al consumidor, área metropolitana de Asunción, base diciembre de 2017 = 100. "
+                             "El BCP no publica el azúcar por separado: forma parte del subgrupo «Azúcar, dulces y helados».",
+                    "number-format": "0.0",
+                    **fuente("Banco Central del Paraguay, Anexo estadístico del IPC", "https://www.bcp.gov.py/web/institucional/indice-precios-al-consumidor-ipc")},
+                   {"custom-colors": {"Azúcar, dulces y helados": ROSA, "Alimentación y bebidas no alcohólicas": VERDE, "Índice general": AZUL},
+                    "lines": {c: {"width": "style2", "colorKey": True} for c in ["Azúcar, dulces y helados", "Alimentación y bebidas no alcohólicas", "Índice general"]}, "show-color-key": True, "x-grid": "off", "y-grid": "on",
+                    "labeling": "top", "tooltip-number-format": "0.0", "interpolation": "linear",
+                    "custom-range-y": ["60", "170"], "y-grid-format": "0", "line-dashes": {}, "connector-lines": False},
+                   f"Datos mensuales de enero de 2012 a {mes}. Es el precio que paga el consumidor (azúcar común), "
+                   "no el precio de exportación del azúcar orgánica. Un valor de 150 significa un 50% más caro que en diciembre de 2017.")
+
+
 def tablas():
     guardar(X["T_destinos_2025"].assign(País=["Estados Unidos", "Suiza", "Alemania", "Canadá", "Países Bajos", "Francia", "Perú", "Bélgica"]),
             "azucar_destinos_2025")
@@ -305,5 +340,6 @@ if __name__ == "__main__":
     arancel_efectivo()
     mensual()
     uso_cuota()
+    precio_interno()
     rendimiento()
     mapa()
