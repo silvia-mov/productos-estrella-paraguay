@@ -85,6 +85,8 @@ def produccion():
     w = pd.DataFrame({"Año": g["Año"].map(lambda a: "2023*" if a == 2023 else str(a)),
                       "Orgánica": (g["Azúcar orgánica (t)"] / 1000).round(1),
                       "Convencional (blanca)": (g["Azúcar blanca (t)"] / 1000).round(1)})
+    for c in ["Azúcar blanca (t)", "Azúcar orgánica (t)", "Total (t)"]:
+        g[c] = g[c].round().astype("Int64")
     guardar(g, "azucar_produccion")
     return grafico("produccion", "stacked-column-chart",
                    "Al menos la mitad del azúcar que produce el Paraguay es orgánico", w,
