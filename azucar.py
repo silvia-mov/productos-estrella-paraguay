@@ -7,6 +7,7 @@ Lee datos/azucar_todos_los_datos.xlsx (todas las series, con sus fuentes), escri
 en datos/ y crea o actualiza los gráficos (sus números quedan en datawrapper_ids.json).
 """
 import json
+import re
 import os
 from pathlib import Path
 
@@ -58,6 +59,18 @@ def grafico(clave, tipo, titulo, df, describe, visualize, notas="", datos=None):
     requests.post(f"{API}/charts/{cid}/publish", headers=H, timeout=120).raise_for_status()
     print(clave, f"https://datawrapper.dwcdn.net/{cid}/")
     return cid
+
+
+NOMBRES_MES = {"ene": "enero", "feb": "febrero", "mar": "marzo", "abr": "abril", "may": "mayo", "jun": "junio", "jul": "julio",
+               "ago": "agosto", "sep": "septiembre", "oct": "octubre", "nov": "noviembre", "dic": "diciembre"}
+
+
+def parcial(etiquetas):
+    """Nota del año incompleto del Census, por ejemplo "* 2026: enero a octubre." (vacía si todos los años están completos)."""
+    m = re.match(r"(\d{4}) \(ene(?:-(\w+))?\)", str(list(etiquetas)[-1]))
+    if not m:
+        return ""
+    return f"* {m.group(1)}: " + ("enero." if not m.group(2) else f"enero a {NOMBRES_MES[m.group(2)]}.")
 
 
 def fuente(nombre, url):
@@ -117,7 +130,10 @@ def arancel_por_via():
 
 def eeuu_por_via():
     g = X["G4_EEUU_por_via_Census"].copy()
-    w = pd.DataFrame({"Año": g["Año"].astype(str).str.replace(" (ene-sep)", "*", regex=False),
+    g["Año"] = g["Año"].astype(str)
+    nota = parcial(g["Año"])
+    fu = g["% fuera de cuota"]
+    w = pd.DataFrame({"Año": g["Año"].str.replace(r" \(ene(-\w+)?\)", "*", regex=True),
                       "Orgánico, cuota de azúcar especial": g.iloc[:, 1], "Orgánico crudo, cuota propia con CQE": g.iloc[:, 2],
                       "Orgánico fuera de cuota": g.iloc[:, 3], "Convencional y otros": g.iloc[:, 4]})
     guardar(g, "azucar_eeuu_por_via")
@@ -129,7 +145,9 @@ def eeuu_por_via():
                    {"custom-colors": {"Orgánico, cuota de azúcar especial": VERDE, "Orgánico crudo, cuota propia con CQE": MENTA,
                                       "Orgánico fuera de cuota": ROSA, "Convencional y otros": GRIS},
                     "show-color-key": True, "grid-lines": "show", "y-grid-format": "0", "tooltip-number-format": "0,0.0"},
-                   "* 2026: enero a septiembre. Fuera de cuota: 0,3% del valor en 2020, 37% en 2025 y 89% en 2026.", {"transpose": True, "column-format": {"Año": {"type": "text"}}})
+                   (nota + " " if nota else "") + f"Fuera de cuota: {fu.iloc[0]:.1f}% del valor en {g['Año'].iloc[0]}, "
+                   f"{fu.iloc[-2]:.0f}% en {g['Año'].iloc[-2][:4]} y {fu.iloc[-1]:.0f}% en {g['Año'].iloc[-1][:4]}.".replace(".", ",", 1),
+                   {"transpose": True, "column-format": {"Año": {"type": "text"}}})
 
 
 def participacion():
@@ -176,14 +194,16 @@ def leer(nombre):
 
 def arancel_efectivo():
     g = leer("azucar_arancel_efectivo")
+    ult = g["Arancel / valor (%)"].iloc[-1]
+    via = X["G4_EEUU_por_via_Census"]["Año"].astype(str)
     w = g[["Año", "Arancel / valor (%)"]].rename(columns={"Arancel / valor (%)": "Arancel pagado (% del valor)"})
     return grafico("arancel_efectivo", "column-chart",
-                   "El arancel que pagó el azúcar paraguayo en EEUU pasó del 2% al 33% de su valor", w,
+                   f"El arancel que pagó el azúcar paraguayo en EEUU pasó del 2% al {ult:.0f}% de su valor", w,
                    {"intro": "Arancel calculado sobre el valor del azúcar que EEUU compró al Paraguay (HTS 1701), %.", "number-format": "0.0",
                     "number-append": "%", **fuente("U.S. Census Bureau, International Trade API", "https://api.census.gov/data/timeseries/intltrade/imports/hs")},
-                   {"base-color": VERDE, "custom-colors": {"2025": ROSA, "2026*": ROSA}, "show-values": True,
+                   {"base-color": VERDE, "custom-colors": {a: ROSA for a in g["Año"] if a[:4] >= "2025"}, "show-values": True,
                     "valueLabels": {"show": "always", "format": "0.0"}, "value-label-format": "0.0", "grid-lines": "show", "y-grid-format": "0"},
-                   "* 2026: enero a septiembre. Es una estimación del Census y subestima lo pagado (algunas operaciones fuera de cuota "
+                   (parcial(via) + " " if parcial(via) else "") + "Es una estimación del Census y subestima lo pagado (algunas operaciones fuera de cuota "
                    "figuran sin arancel calculado).", {"column-format": {"Año": {"type": "text"}}})
 
 
