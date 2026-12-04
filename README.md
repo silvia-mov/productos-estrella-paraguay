@@ -26,6 +26,10 @@ datawrapper_ids.json  número de cada gráfico en Datawrapper
 
 Para rehacer los gráficos: `python azucar.py` (necesita la clave de la API de Datawrapper en `DATAWRAPPER_TOKEN`).
 
+Para actualizar las importaciones de EE. UU. (U.S. Census Bureau): `python census_azucar.py` y después `python azucar.py`.
+Necesita una clave gratuita de la API del Census en la variable de entorno `CENSUS_KEY`; la clave no se guarda en ningún
+archivo. Las respuestas originales quedan en `census_crudo/` (no se suben al repositorio), con el registro de cada consulta.
+
 ## Fuentes principales
 
 BCP (SICEX); MIC (resoluciones y respuestas a solicitudes de acceso a la información pública); MAG (Censo
