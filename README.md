@@ -1,5 +1,7 @@
 # Productos estrella del Paraguay
 
+[![DOI](https://zenodo.org/badge/github/1482614519.svg)](https://doi.org/10.5281/zenodo.24833977)
+
 Productos que el Paraguay vende al mundo, contados de punta a punta: dónde se producen, a quién se venden, qué reglas
 tienen que cumplir para entrar a cada mercado y qué está cambiando. Con datos públicos, gráficos interactivos
 (Datawrapper), esquemas y cuadros para descargar en CSV y Excel.
@@ -32,6 +34,12 @@ La lista completa está al pie de la página.
 
 > **Aviso.** Proyecto independiente, elaborado con datos públicos. No representa la posición ni cuenta con el
 > respaldo de ninguna institución pública ni de ningún gobierno.
+
+## Cómo citar
+
+> Ortiz Valenzano, S. M. (2026). *Productos estrella del Paraguay: azúcar orgánica, de la caña al mercado de Estados Unidos* [Conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.24833977
+
+El DOI lleva siempre a la última versión archivada en Zenodo.
 
 ## Licencia
 
