@@ -274,6 +274,46 @@ def cana():
                    "* Proyección del MAG.", {"column-format": {"Año agrícola": {"type": "text"}}})
 
 
+DPTOS = ["Concepción", "San Pedro", "Cordillera", "Guairá", "Caaguazú", "Caazapá", "Itapúa", "Misiones", "Paraguarí", "Alto Paraná",
+         "Central", "Ñeembucú", "Amambay", "Canindeyú", "Presidente Hayes", "Alto Paraguay", "Boquerón"]
+
+
+def cana_departamentos(carpeta_pdf):
+    """Caña por departamento 2009/10-2020/21: cuadro de la caña (08; 06 en 2020/21) de cada Síntesis Estadística del MAG (release SINTESIS_MAG).
+    Cada departamento suma el total del país. Ojo: el MAG reparte el total con los mismos porcentajes durante varios años
+    (2009/10-2013/14, 2014/15-2018/19, 2019/20-2020/21), así que no es una serie medida año por año. Solo descarga, sin gráfico."""
+    import subprocess
+    filas = []
+    for f in sorted(Path(carpeta_pdf).glob("*.pdf")):
+        t = subprocess.run(["pdftotext", "-layout", str(f), "-"], capture_output=True, text=True).stdout.splitlines()
+        for i, l in enumerate(t):
+            if not re.search(r"CA[ÑN]A\s+DE", l, re.I) or not any("Cuadro" in x for x in t[max(0, i - 3):i + 2]):
+                continue
+            bloque = t[i:i + 60]
+            anio = next((f"{m.group(1)}/{m.group(3)}" for x in bloque for m in [re.search(r"(20\d\d)\s*/\s*(20)?(\d\d)\b", x)] if m), None)
+            vistos = {}
+            for x in bloque:
+                if x.strip().startswith("Fuente"):
+                    break
+                m = re.match(r"\s*(\d\d)\s*\.\s+\D+?\s+(\d[\d.,]*|-)\s+(\d[\d.,]*|-)", x)
+                if m and int(m.group(1)) <= 17 and int(m.group(1)) not in vistos:
+                    n = lambda v: 0 if v == "-" else int(re.sub(r"[.,]", "", v))
+                    vistos[int(m.group(1))] = (n(m.group(2)), n(m.group(3)))
+            if len(vistos) == 17 and anio:
+                for k, (ha, t_) in vistos.items():
+                    filas.append((anio, DPTOS[k - 1], ha, t_))
+                break
+    g = pd.DataFrame(filas, columns=["Año agrícola", "Departamento", "Superficie (ha)", "Producción (t)"]).drop_duplicates(["Año agrícola", "Departamento"])
+    g["Rendimiento (t/ha)"] = (g["Producción (t)"] / g["Superficie (ha)"].where(g["Superficie (ha)"] > 0)).round(1)
+    g["Fuente"] = "MAG, Síntesis Estadística " + g["Año agrícola"] + ", cuadro de la caña de azúcar (estimación de la DCEA)"
+    g["Advertencia"] = ("Estimación: el MAG reparte el total del país entre departamentos con porcentajes fijos por períodos "
+                        "(2009/10-2013/14, 2014/15-2018/19, 2019/20-2020/21). No comparar años dentro de un mismo período.")
+    orden = {d: i for i, d in enumerate(DPTOS)}
+    g = g.sort_values(["Año agrícola", "Departamento"], key=lambda c: c.map(orden) if c.name == "Departamento" else c)
+    guardar(g, "azucar_cana_por_departamento")
+    return g
+
+
 def mapa():
     import requests as rq
     g = leer("azucar_cana_por_distrito").rename(columns={"Código": "cod", "Hectáreas": "Hectareas"})
