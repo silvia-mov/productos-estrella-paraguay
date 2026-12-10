@@ -382,6 +382,37 @@ def precio_interno(ruta_ipc=None):
                    "no el precio de exportación del azúcar orgánica. Un valor de 150 significa un 50% más caro que en diciembre de 2017.")
 
 
+def precio_cana(ruta_faostat=None):
+    """Precio de la caña al productor en el Paraguay: FAOSTAT, precios al productor (PP), valor anual.
+    Con ruta_faostat (Prices_E_All_Data_(Normalized).zip de bulks-faostat.fao.org) se vuelve a extraer."""
+    if ruta_faostat:
+        import zipfile
+        z = zipfile.ZipFile(ruta_faostat)
+        n = [x for x in z.namelist() if "Normalized" in x and x.endswith(".csv")][0]
+        d = pd.read_csv(z.open(n), encoding="latin-1", dtype=str)
+        d = d[(d["Area"] == "Paraguay") & (d["Item"] == "Sugar cane") & (d["Months"] == "Annual value")]
+        d = d[d["Year"].astype(int) >= 2010]
+        t = d.pivot_table(index="Year", columns="Unit", values="Value", aggfunc="first")
+        g = pd.DataFrame({"Año": t.index, "Guaraníes por tonelada": t["LCU"].astype(float).round(0).astype(int).values,
+                          "Dólares por tonelada": t["USD"].astype(float).round(1).values})
+        g["Fuente"] = "FAOSTAT, precios al productor (PP), caña de azúcar, Paraguay, valor anual, dato oficial"
+        guardar(g, "azucar_precio_cana")
+    g = leer("azucar_precio_cana")
+    w = pd.DataFrame({"Año": g["Año"], "Miles de guaraníes por tonelada": (g["Guaraníes por tonelada"] / 1000).round(0)})
+    a0, a1 = g.iloc[0], g.iloc[-1]
+    usd = lambda f: f"{f['Dólares por tonelada']:.1f}".replace(".", ",")
+    return grafico("precio_cana", "column-chart",
+                   f"El precio de la caña al productor pasó de {a0['Guaraníes por tonelada']/1000:.0f} mil a "
+                   f"{a1['Guaraníes por tonelada']/1000:.0f} mil guaraníes por tonelada entre {a0['Año']} y {a1['Año']}", w,
+                   {"intro": "Precio que recibe el productor por la caña de azúcar, promedio anual, miles de guaraníes corrientes por tonelada.",
+                    "number-format": "0,0", **fuente("FAOSTAT, precios al productor (PP)", "https://www.fao.org/faostat/es/#data/PP")},
+                   {"base-color": VERDE, "show-values": True, "valueLabels": {"show": "always", "format": "0,0"},
+                    "value-label-format": "0,0", "grid-lines": "show", "y-grid-format": "0,0"},
+                   "Guaraníes de cada año, sin descontar la inflación. En dólares, el precio fue de "
+                   f"{usd(a0)} USD/t en {a0['Año']}, {usd(g.loc[g['Dólares por tonelada'].idxmax()])} en "
+                   f"{g.loc[g['Dólares por tonelada'].idxmax(), 'Año']} (el más alto) y {usd(a1)} en {a1['Año']}.", {"column-format": {"Año": {"type": "text"}}})
+
+
 def tablas():
     guardar(X["T_destinos_2025"].assign(País=["Estados Unidos", "Suiza", "Alemania", "Canadá", "Países Bajos", "Francia", "Perú", "Bélgica"]),
             "azucar_destinos_2025")
@@ -403,5 +434,6 @@ if __name__ == "__main__":
     uso_cuota()
     precio_interno()
     rendimiento()
+    precio_cana()
     cana()
     mapa()
