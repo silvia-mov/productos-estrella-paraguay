@@ -286,8 +286,8 @@ def mapa():
     d = pd.concat([d, resto])
     viz = {"basemap": "paraguay-districts", "map-key-attr": "ADM2_PCODE", "map-padding": 10, "zoomable": True,
            "colorscale": {"enabled": True, "mode": "discrete", "stops": "custom", "customStops": [0, 1, 100, 500, 2000, 5000, 20000],
-                          "colors": [{"color": "#f2ece9", "position": 0}, {"color": "#b7d0cc", "position": 0.3},
-                                     {"color": "#5e8f88", "position": 0.6}, {"color": "#284b63", "position": 1}], "interpolation": "equidistant"},
+                          "colors": [{"color": "#f2ece9", "position": 0}, {"color": "#8fb8ba", "position": 0.3},
+                                     {"color": "#3c6e71", "position": 0.6}, {"color": "#284b63", "position": 1}], "interpolation": "equidistant"},
            "legends": {"color": {"enabled": True, "title": "Hectáreas de caña", "labels": "ranges", "orientation": "horizontal", "position": "above"}},
            "tooltip": {"enabled": True, "sticky": True, "title": "{{ Distrito }} ({{ Departamento }})",
                        "body": '{{ FORMAT(Hectareas, "0,0") }} ha de caña para la industria<br>{{ FORMAT(Fincas, "0,0") }} fincas · '
